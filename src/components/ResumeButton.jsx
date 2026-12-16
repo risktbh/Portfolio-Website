@@ -47,7 +47,6 @@ const StyledWrapper = styled.div`
     text-decoration: none;
     border-radius: 9999px;
     background-size: 300% 300%;
-    backdrop-filter: blur(1rem);
     transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     animation: gradient_301 5s ease infinite;
     border: double 3px transparent;
@@ -60,8 +59,15 @@ const StyledWrapper = styled.div`
         #6366f1 87%
       );
     background-origin: border-box;
-    background-clip: content-box, border-box;
+    background-clip: padding-box, border-box;
     box-shadow: 0 4px 15px -2px rgba(99, 102, 241, 0.25);
+  }
+
+  @media (min-width: 768px) and (max-width: 919px) {
+    .btn {
+      min-width: 8.5rem;
+      padding: 0 0.625rem;
+    }
   }
 
   .btn:focus-visible {
@@ -77,7 +83,6 @@ const StyledWrapper = styled.div`
     height: 100%;
     overflow: hidden;
     transition: 0.5s ease;
-    backdrop-filter: blur(1rem);
     border-radius: 9999px;
     pointer-events: none;
   }
@@ -110,16 +115,15 @@ const StyledWrapper = styled.div`
   .circle {
     width: 100%;
     height: 26px;
-    filter: blur(1.5rem);
     animation: pulse_3011 4s infinite;
   }
 
   .circle:nth-of-type(1) {
-    background: rgba(99, 102, 241, 0.7);
+    background: radial-gradient(ellipse, rgba(99, 102, 241, 0.45), transparent 75%);
   }
 
   .circle:nth-of-type(2) {
-    background: rgba(56, 189, 248, 0.65);
+    background: radial-gradient(ellipse, rgba(56, 189, 248, 0.4), transparent 75%);
   }
 
   .btn:hover .container-stars {
@@ -134,7 +138,7 @@ const StyledWrapper = styled.div`
   .btn:active {
     border: double 3px #818cf8;
     background-origin: border-box;
-    background-clip: content-box, border-box;
+    background-clip: padding-box, border-box;
     animation: none;
     transform: scale(0.98);
   }
@@ -144,34 +148,31 @@ const StyledWrapper = styled.div`
   }
 
   .stars {
-    position: relative;
-    background: transparent;
-    width: 200rem;
-    height: 200rem;
-  }
-
-  .stars::after {
-    content: "";
     position: absolute;
-    top: -10rem;
-    left: -100rem;
-    width: 100%;
-    height: 100%;
-    animation: animStarRotate 90s linear infinite;
-    background-image: radial-gradient(#ffffff 1px, transparent 1%);
-    background-size: 50px 50px;
+    inset: 0;
+    overflow: hidden;
   }
 
+  .stars::after,
   .stars::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: -50%;
-    width: 170%;
-    height: 500%;
-    animation: animStar 60s linear infinite;
-    background-image: radial-gradient(#ffffff 1px, transparent 1%);
+    background-image: radial-gradient(#fff 0.8px, transparent 1px);
     background-size: 50px 50px;
+  }
+
+  .stars::after {
+    width: 110%;
+    aspect-ratio: 1;
+    top: 50%;
+    left: -5%;
+    translate: 0 -50%;
+    animation: animStarRotate 90s linear infinite;
+  }
+
+  .stars::before {
+    inset: 0 0 -50px;
+    animation: animStar 1.4s linear infinite;
     opacity: 0.6;
   }
 
@@ -180,7 +181,7 @@ const StyledWrapper = styled.div`
       transform: translateY(0);
     }
     to {
-      transform: translateY(-135rem);
+      transform: translateY(-50px);
     }
   }
 
@@ -208,15 +209,15 @@ const StyledWrapper = styled.div`
   @keyframes pulse_3011 {
     0% {
       transform: scale(0.75);
-      box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.7);
+      opacity: 0.65;
     }
     70% {
       transform: scale(1);
-      box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
+      opacity: 1;
     }
     100% {
       transform: scale(0.75);
-      box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+      opacity: 0.65;
     }
   }
 

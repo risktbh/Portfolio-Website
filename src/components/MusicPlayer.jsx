@@ -1,8 +1,11 @@
 import React, { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import styled from "styled-components";
-import musicAudio from "../assets/music.mp3";
+import { FaVolumeMute, FaVolumeUp } from "react-icons/fa";
+import useInView from "../hooks/useInView";
 
-export default function MusicPlayer() {
+export default function MusicPlayer({ ready, musicSrc, musicSlot }) {
+  const [playerRef, visible] = useInView();
   const audioRef = useRef(null);
   const progressBarRef = useRef(null);
 
@@ -11,19 +14,34 @@ export default function MusicPlayer() {
   const [duration, setDuration] = useState(0);
   const [isLooping, setIsLooping] = useState(true);
 
-  // Toggle Play / Pause
+  useEffect(() => {
+    if (!ready || !musicSrc) return;
+    const audio = audioRef.current;
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    // Some browsers only allow audible playback during a user gesture.
+    const retry = (event) => {
+      if (event.target.closest?.("[data-music-toggle]")) return;
+      if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+      if (event.type === "keydown" && ["Tab", "Shift", "Escape"].includes(event.key)) return;
+      if (audio.paused) audio.play().catch(() => {});
+    };
+
+    // Once started, never override a deliberate pause or a finished track.
+    audio.addEventListener("play", () => controller.abort(), { signal });
+    audio.play().catch(error => {
+      if (signal.aborted || error.name !== "NotAllowedError") return;
+      window.addEventListener("click", retry, { signal });
+      window.addEventListener("keydown", retry, { signal });
+    });
+    return () => controller.abort();
+  }, [ready, musicSrc]);
+
   const togglePlay = () => {
-    if (!audioRef.current) return;
-    if (isPlaying) {
-      audioRef.current.pause();
-      setIsPlaying(false);
-    } else {
-      audioRef.current.play().then(() => {
-        setIsPlaying(true);
-      }).catch((err) => {
-        console.error("Playback error:", err);
-      });
-    }
+    const audio = audioRef.current;
+    if (audio.paused) audio.play().catch(() => setIsPlaying(false));
+    else audio.pause();
   };
 
   // Skip backward 10s
@@ -41,14 +59,15 @@ export default function MusicPlayer() {
   // Toggle Loop
   const toggleLoop = () => {
     setIsLooping((prev) => !prev);
-    if (audioRef.current) {
-      audioRef.current.loop = !isLooping;
-    }
   };
 
-  // Time update listener
+  // Only update the timeline while the full player is on screen.
+  useEffect(() => {
+    if (visible) setCurrentTime(audioRef.current.currentTime);
+  }, [visible]);
+
   const handleTimeUpdate = () => {
-    if (audioRef.current) {
+    if (visible && audioRef.current) {
       setCurrentTime(audioRef.current.currentTime);
     }
   };
@@ -90,24 +109,37 @@ export default function MusicPlayer() {
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
   const remainingTime = duration > 0 ? duration - currentTime : 0;
 
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (audio) {
-      audio.loop = isLooping;
-    }
-  }, [isLooping]);
+  const toggleLabel = isPlaying ? "Pause background music" : "Play background music";
 
   return (
-    <StyledWrapper $isPlaying={isPlaying} $isLooping={isLooping}>
+    <StyledWrapper ref={playerRef} $isPlaying={isPlaying && visible} $isLooping={isLooping}>
       {/* Hidden Native Audio Element */}
       <audio
         ref={audioRef}
-        src={musicAudio}
-        preload="metadata"
+        src={musicSrc}
+        preload="auto"
+        loop={isLooping}
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onError={() => setIsPlaying(false)}
         onTimeUpdate={handleTimeUpdate}
         onLoadedMetadata={handleLoadedMetadata}
         onEnded={handleEnded}
       />
+
+      {ready && musicSrc && musicSlot && createPortal(
+        <button
+          type="button"
+          data-music-toggle
+          className="grid size-9 place-items-center rounded-full border border-indigo-400/50 bg-slate-900 text-indigo-200 hover:border-indigo-300 hover:text-white focus-visible:ring-2 focus-visible:ring-indigo-400"
+          aria-label={toggleLabel}
+          title={toggleLabel}
+          onClick={togglePlay}
+        >
+          {isPlaying ? <FaVolumeUp aria-hidden="true" /> : <FaVolumeMute aria-hidden="true" />}
+        </button>,
+        musicSlot
+      )}
 
       <div className="main-music-card">
         {/* Track Header */}
@@ -199,6 +231,7 @@ export default function MusicPlayer() {
               <div className="play-pause-btns">
                 <button
                   type="button"
+                  data-music-toggle
                   className="control-button play-pause-button"
                   onClick={togglePlay}
                   aria-label={isPlaying ? "Pause audio track" : "Play audio track"}
@@ -279,6 +312,8 @@ export default function MusicPlayer() {
 
 const StyledWrapper = styled.div`
   width: 100%;
+  min-width: 0;
+  container-type: inline-size;
   display: flex;
   justify-content: center;
 
@@ -291,7 +326,6 @@ const StyledWrapper = styled.div`
     border: 1px solid rgba(99, 102, 241, 0.25);
     box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7),
                 0 0 30px -10px rgba(99, 102, 241, 0.15);
-    backdrop-filter: blur(16px);
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -557,5 +591,34 @@ const StyledWrapper = styled.div`
     color: #38bdf8;
     background: rgba(56, 189, 248, 0.12);
     box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+  }
+
+  @container (max-width: 370px) {
+    .main-music-card { padding: 14px; gap: 10px; border-radius: 20px; }
+    .track-info { gap: 10px; }
+    .album-art { width: 46px; height: 46px; border-radius: 12px; }
+    .vinyl-grooves { width: 36px; height: 36px; }
+    .track-title { font-size: 16px; }
+    .artist-name { font-size: 12px; }
+    .playback-controls { gap: 6px; }
+    .main-control-btns { gap: 8px; margin-left: 0; }
+    .control-button.play-pause-button { width: 46px; height: 46px; }
+  }
+
+  @container (max-width: 310px) {
+    .volume-bars { display: none; }
+    .main-control-btns { gap: 4px; }
+  }
+
+  @media (max-width: 560px) {
+    /* Keep the repeat control clear of the floating contact buttons. */
+    .button-row { padding-right: 36px; }
+  }
+
+  @container (max-width: 250px) {
+    .main-control-btns { gap: 0; }
+    .control-button, .control-button.radar { width: 38px; }
+    .control-button.play-pause-button { width: 42px; height: 42px; }
+    .live-pill { display: none; }
   }
 `;

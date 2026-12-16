@@ -1,11 +1,14 @@
-import React, { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect, useLayoutEffect, useRef } from "react";
 import profileImage from "./assets/profile.jpg";
-import { FaLinkedin, FaGithub, FaWhatsapp } from "react-icons/fa";
-import { SiGmail } from "react-icons/si";
 import {
+  SiGmail, SiNextdotjs, SiTypescript, SiGo, SiPython, SiFlutter,
+  SiLangchain, SiPostgresql, SiN8N, SiReact, SiTailwindcss, SiPrisma,
+  SiSupabase, SiLaravel, SiPostman, SiDocker, SiGithub, SiVercel,
+} from "react-icons/si";
+import {
+  FaJava, FaLinkedin, FaGithub, FaWhatsapp,
   FaUserGraduate,
   FaLaptopCode,
-  FaAward,
   FaBrain,
   FaLayerGroup,
   FaCogs,
@@ -13,98 +16,56 @@ import {
   FaGraduationCap,
   FaMobileAlt,
 } from "react-icons/fa";
-import { AnimatePresence, motion as Motion } from "framer-motion";
-import ibmLogo from "./assets/ibm-logo.svg";
 import Button from "./components/Button";
 import ResumeButton from "./components/ResumeButton";
 import Contact from "./components/Contact";
 import Pattern from "./components/Pattern";
+import SwarmCursor from "./components/SwarmCursor";
 import Loader from "./components/Loader";
 import InfiniteMarquee from "./components/InfiniteMarquee";
 import TypewriterText from "./components/TypewriterText";
-import BorderBeam from "./components/BorderBeam";
+import usePortfolioAssets from "./hooks/usePortfolioAssets";
+import useSectionScroll from "./hooks/useSectionScroll";
+import Certifications from "./components/Certifications";
 import NavTabs from "./components/NavTabs";
 import ScanText from "./components/ScanText";
 import BackToTop from "./components/BackToTop";
 import AIAssistantButton from "./components/AIAssistantButton";
 import AboutCard from "./components/AboutCard";
-import AboutModal from "./components/AboutModal";
 import ExpandingPanels from "./components/ExpandingPanels";
 import dokarImg from "./assets/Dokar/1.jpg";
 import elevateHrImg from "./assets/elevatehr.png";
 import belanjaTechImg from "./assets/belanjatech.png";
-import wisudaImage from "./assets/wisuda.jpg";
 
-const techStack = [
-  { name: "Next.js", icon: "https://cdn.simpleicons.org/nextdotjs/white" },
-  { name: "TypeScript", icon: "https://cdn.simpleicons.org/typescript/3178C6" },
-  { name: "Golang", icon: "https://cdn.simpleicons.org/go/00ADD8" },
-  { name: "Java", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
-  { name: "Python", icon: "https://cdn.simpleicons.org/python/3776AB" },
-  { name: "Flutter", icon: "https://cdn.simpleicons.org/flutter/02569B" },
-  { name: "LangChain", icon: "https://cdn.simpleicons.org/langchain/white" },
-  { name: "PostgreSQL", icon: "https://cdn.simpleicons.org/postgresql/4169E1" },
-  { name: "n8n Automation", icon: "https://cdn.simpleicons.org/n8n/FF6D5A" },
-  { name: "React", icon: "https://cdn.simpleicons.org/react/61DAFB" },
-  { name: "Tailwind CSS", icon: "https://cdn.simpleicons.org/tailwindcss/06B6D4" },
-  { name: "Prisma ORM", icon: "https://cdn.simpleicons.org/prisma/white" },
-  { name: "RAG & pgvector", icon: "https://cdn.simpleicons.org/supabase/3ECF8E" },
-  { name: "Laravel", icon: "https://cdn.simpleicons.org/laravel/FF2D20" },
-  { name: "REST APIs", icon: "https://cdn.simpleicons.org/postman/FF6C37" },
-  { name: "Docker", icon: "https://cdn.simpleicons.org/docker/2496ED" },
-  { name: "Git & GitHub", icon: "https://cdn.simpleicons.org/github/white" },
-  { name: "Vercel", icon: "https://cdn.simpleicons.org/vercel/white" }
+const AboutModal = lazy(() => import("./components/AboutModal"));
+
+const navItems = [
+  { label: "Home", href: "#home" },
+  { label: "About Me", href: "#about" },
+  { label: "Projects", href: "#projects" },
+  { label: "Certifications", href: "#certifications" },
+  { label: "Contact", href: "#contact" },
 ];
 
-const certifications = [
-  {
-    id: 1,
-    title: "Certified Cybersecurity Educator Professional (CCEP)",
-    description: "Validates technical expertise across core cybersecurity domains and information security architecture.",
-    tags: ["Cybersecurity", "Architecture"],
-    link: "#",
-    icon: <FaShieldAlt className="w-8 h-8 text-cyan-400" aria-hidden="true" />,
-  },
-  {
-    id: 2,
-    title: "Data Classification and Summarization Using IBM Granite",
-    description: "Validates skills in applying Generative AI and Natural Language Processing (NLP) for data classification.",
-    tags: ["Generative AI", "NLP"],
-    link: "#",
-    icon: ibmLogo,
-  },
-  {
-    id: 3,
-    title: "Cisco Network Security",
-    description: "Certification validating proficiency in core network security concepts and practices.",
-    tags: ["Network Security", "Cisco"],
-    link: "#",
-    icon: "https://cdn.simpleicons.org/cisco/1BA0D7",
-  },
-  {
-    id: 4,
-    title: "CCNA: Enterprise Networking, Security, and Automation",
-    description: "Validates expertise in configuring and troubleshooting enterprise networks and security automation.",
-    tags: ["Networking", "Automation"],
-    link: "#",
-    icon: "https://cdn.simpleicons.org/cisco/1BA0D7",
-  },
-  {
-    id: 5,
-    title: "CCNA: Switching, Routing, and Wireless Essentials",
-    description: "Covers switching technologies, router operations, and wireless essentials for enterprise networks.",
-    tags: ["Routing", "Wireless"],
-    link: "#",
-    icon: "https://cdn.simpleicons.org/cisco/1BA0D7",
-  },
-  {
-    id: 6,
-    title: "CCNA: Introduction to Networks",
-    description: "Foundational credential validating knowledge of networking architecture, models, and IP connectivity.",
-    tags: ["Networking", "Fundamentals"],
-    link: "#",
-    icon: "https://cdn.simpleicons.org/cisco/1BA0D7",
-  },
+const techStack = [
+  { name: "Next.js", icon: SiNextdotjs, color: "white" },
+  { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+  { name: "Golang", icon: SiGo, color: "#00ADD8" },
+  { name: "Java", icon: FaJava, color: "#f89820" },
+  { name: "Python", icon: SiPython, color: "#3776AB" },
+  { name: "Flutter", icon: SiFlutter, color: "#02569B" },
+  { name: "LangChain", icon: SiLangchain, color: "white" },
+  { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
+  { name: "n8n Automation", icon: SiN8N, color: "#FF6D5A" },
+  { name: "React", icon: SiReact, color: "#61DAFB" },
+  { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+  { name: "Prisma ORM", icon: SiPrisma, color: "white" },
+  { name: "RAG & pgvector", icon: SiSupabase, color: "#3ECF8E" },
+  { name: "Laravel", icon: SiLaravel, color: "#FF2D20" },
+  { name: "REST APIs", icon: SiPostman, color: "#FF6C37" },
+  { name: "Docker", icon: SiDocker, color: "#2496ED" },
+  { name: "Git & GitHub", icon: SiGithub, color: "white" },
+  { name: "Vercel", icon: SiVercel, color: "white" }
 ];
 
 const projectsData = [
@@ -167,219 +128,92 @@ const projectsData = [
   },
 ];
 
-// Helper to preload and decode images into memory before entrance loader finishes
-const preloadImage = (src) => {
-  return new Promise((resolve) => {
-    if (!src || typeof src !== "string") {
-      resolve();
-      return;
-    }
-    const img = new Image();
-    img.src = src;
-
-    if (img.complete) {
-      if (typeof img.decode === "function") {
-        img.decode().then(resolve).catch(resolve);
-      } else {
-        resolve();
-      }
-      return;
-    }
-
-    img.onload = () => {
-      if (typeof img.decode === "function") {
-        img.decode().then(resolve).catch(resolve);
-      } else {
-        resolve();
-      }
-    };
-
-    img.onerror = () => {
-      // Resolve safely so any failed asset does not block the site
-      resolve();
-    };
-  });
-};
+function TechStack() {
+  return (
+    <div className="py-1">
+      <InfiniteMarquee
+        items={techStack.map((tech) => (
+          <div
+            key={tech.name}
+            className="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-indigo-500/50 hover:bg-slate-900/80 transition duration-200"
+          >
+            <tech.icon size={20} color={tech.color} aria-hidden="true" />
+            <span className="font-semibold text-slate-200 text-sm sm:text-base whitespace-nowrap">
+              {tech.name}
+            </span>
+          </div>
+        ))}
+        duration={25}
+        gap={14}
+      />
+    </div>
+  );
+}
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  const { progress, musicSrc } = usePortfolioAssets();
+  const [musicSlot, setMusicSlot] = useState(null);
+  const [ready, setReady] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButtonRef = useRef(null);
   const [aboutModalType, setAboutModalType] = useState(null);
 
-  useEffect(() => {
-    let isMounted = true;
+  useSectionScroll(navItems, ready && !mobileOpen && !aboutModalType);
 
-    // Assets to preload and decode into memory before completing entrance
-    const assetsToPreload = [
-      wisudaImage, // AboutModal education detail popup image
-      profileImage, // Hero profile photo
-      belanjaTechImg, // Featured project 01
-      elevateHrImg, // Featured project 03
-      dokarImg, // Featured project 04
-      ibmLogo, // IBM certification logo
-      ...techStack.map((tech) => tech.icon).filter(Boolean),
-      "https://cdn.simpleicons.org/cisco/1BA0D7",
-      "https://cdn.simpleicons.org/googlemaps/4285F4",
-      "https://cdn.simpleicons.org/googlemeet/00897B",
-      "https://cdn.simpleicons.org/upwork/14A800",
-    ];
-
-    // Image preloading and decoding promise
-    const imagesPromise = Promise.allSettled(assetsToPreload.map(preloadImage));
-
-    // Web font readiness check
-    const fontsPromise = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
-
-    // Minimum display time (1.6s) to allow astronaut entrance animation to play gracefully
-    const minTimePromise = new Promise((resolve) => setTimeout(resolve, 1600));
-
-    // Maximum safety fallback timeout (4s) so slow networks don't get stuck
-    const safetyTimeoutPromise = new Promise((resolve) => setTimeout(resolve, 4000));
-
-    Promise.race([
-      Promise.all([imagesPromise, fontsPromise, minTimePromise]),
-      safetyTimeoutPromise,
-    ]).then(() => {
-      if (isMounted) {
-        setLoading(false);
-      }
-    });
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  // Section-by-section full page wheel navigation
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
+  // The loader locks scrolling while the browser handles the initial URL fragment.
+  useLayoutEffect(() => {
+    if (ready && navItems.some(item => item.href === window.location.hash)) {
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
     }
+  }, [ready]);
 
-    const sectionIds = ["home", "about", "projects", "certifications", "contact"];
-    let isNavigating = false;
-    let navTimeout = null;
-
-    const handleWheel = (e) => {
-      // Do not hijack scrolling when a modal or dialog is open
-      if (document.body.style.overflow === "hidden" || e.target.closest('[role="dialog"]')) {
-        return;
-      }
-
-      // Ignore subtle trackpad movements or horizontal scrolling
-      if (Math.abs(e.deltaY) < 30 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-        return;
-      }
-
-      const headerOffset = 80;
-      let currentIndex = 0;
-
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sectionIds[i]);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= headerOffset + 80) {
-            currentIndex = i;
-            break;
-          }
-        }
-      }
-
-      const isAtBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60;
-      if (isAtBottom && e.deltaY > 0) return;
-      if (window.scrollY <= 10 && e.deltaY < 0) return;
-
-      const currentEl = document.getElementById(sectionIds[currentIndex]);
-      if (currentEl) {
-        const rect = currentEl.getBoundingClientRect();
-        // If the current section is taller than screen and has unread bottom content, let normal scroll reveal it
-        if (e.deltaY > 0 && rect.bottom > window.innerHeight + 80) {
-          return;
-        }
-        // If the current section has unread top content, let normal scroll reveal it
-        if (e.deltaY < 0 && rect.top < 0) {
-          return;
-        }
-      }
-
-      if (!isNavigating) {
-        if (e.deltaY > 0 && currentIndex < sectionIds.length - 1) {
-          e.preventDefault();
-          isNavigating = true;
-          const nextId = sectionIds[currentIndex + 1];
-          const el = document.getElementById(nextId);
-          if (el) {
-            const targetTop = el.getBoundingClientRect().top + window.pageYOffset - headerOffset;
-            window.scrollTo({ top: targetTop, behavior: "smooth" });
-          }
-          clearTimeout(navTimeout);
-          navTimeout = setTimeout(() => {
-            isNavigating = false;
-          }, 850);
-        } else if (e.deltaY < 0 && currentIndex > 0) {
-          e.preventDefault();
-          isNavigating = true;
-          const prevId = sectionIds[currentIndex - 1];
-          if (prevId === "home") {
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          } else {
-            const el = document.getElementById(prevId);
-            if (el) {
-              const targetTop = el.getBoundingClientRect().top + window.pageYOffset - headerOffset;
-              window.scrollTo({ top: targetTop, behavior: "smooth" });
-            }
-          }
-          clearTimeout(navTimeout);
-          navTimeout = setTimeout(() => {
-            isNavigating = false;
-          }, 850);
-        }
-      } else {
-        e.preventDefault();
-      }
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const close = () => setMobileOpen(false);
+    const dismissOutside = (event) => {
+      if (!event.target.closest("header")) close();
+    };
+    const handleEscape = (event) => {
+      if (event.key !== "Escape") return;
+      close();
+      menuButtonRef.current?.focus();
     };
 
-    window.addEventListener("wheel", handleWheel, { passive: false });
+    desktop.addEventListener("change", close);
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
+    document.addEventListener("keydown", handleEscape);
     return () => {
-      window.removeEventListener("wheel", handleWheel);
-      if (navTimeout) clearTimeout(navTimeout);
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("focusin", dismissOutside);
+      document.removeEventListener("keydown", handleEscape);
     };
-  }, []);
+  }, [mobileOpen]);
 
   return (
     <>
-      {/* Entrance Astronaut Loader */}
-      <AnimatePresence>
-        {loading && (
-          <Motion.div
-            key="page-loader"
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, ease: "easeInOut" }}
-            className="fixed inset-0 z-[9999]"
-          >
-            <Loader />
-          </Motion.div>
-        )}
-      </AnimatePresence>
+      {!ready && <Loader progress={progress} onComplete={() => setReady(true)} />}
 
-      <div className="relative min-h-screen text-slate-100 selection:bg-indigo-500 selection:text-white">
+      <div inert={!ready} className="relative min-h-screen text-slate-100 selection:bg-indigo-500 selection:text-white">
         {/* Background Starry Night */}
         <Pattern />
 
       {/* Foreground Content */}
       <div className="relative z-10 flex flex-col min-h-screen">
         {/* Header */}
-        <header className="sticky top-0 z-30 backdrop-blur-md bg-slate-950/70 border-b border-slate-800/80">
-          <div className="w-full px-4 sm:px-8 lg:px-12 py-3.5 flex items-center justify-between relative">
+        <header className="site-header sticky top-0 z-30 bg-slate-950/95 border-b border-slate-800/80">
+          <div className="w-full px-4 sm:px-8 md:px-3 lg:px-12 py-3.5 flex items-center justify-between gap-x-2 lg:gap-x-4 relative">
             {/* Left: Tulisan Portfolio di pojok kiri */}
-            <div className="flex-1 flex items-center justify-start">
+            <div className="flex-1 flex items-center gap-3 md:gap-2 lg:gap-4">
               <a
                 href="#home"
-                className="inline-flex items-center text-2xl sm:text-[26px] font-extrabold transition tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md"
+                className="inline-flex items-center text-2xl md:text-xl lg:text-[26px] font-extrabold transition tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md"
                 onClick={(e) => {
                   e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: "smooth" });
+                  setMobileOpen(false);
+                  window.scrollTo({ top: 0 });
                 }}
                 aria-label="Portfolio Home"
               >
@@ -392,121 +226,38 @@ export default function App() {
                   paused={false}
                 />
               </a>
+              <div ref={setMusicSlot} className="ml-auto md:ml-0 size-9 shrink-0" />
             </div>
 
-            {/* Center: Cir-tabs Navigation (Home, About Me, Certifications, Contact) */}
-            <div className="hidden md:flex items-center justify-center flex-shrink-0">
-              <NavTabs />
-            </div>
+            <button
+              ref={menuButtonRef}
+              type="button"
+              className="md:hidden p-2 rounded-md text-slate-300 hover:text-white hover:bg-slate-800/60 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="Toggle navigation menu"
+              aria-controls="portfolio-menu"
+              aria-expanded={mobileOpen}
+            >
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d={mobileOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
+                />
+              </svg>
+            </button>
 
-            {/* Right: Tombol Resume di pojok kanan (desktop) & Hamburger (mobile) */}
-            <div className="flex-1 flex items-center justify-end gap-3">
-              <div className="hidden md:flex items-center">
-                <ResumeButton href="https://drive.google.com/uc?export=download&id=1rczEFeuyN_a_3YW6qSv4gpVPrOtyifkk" />
+            <div
+              id="portfolio-menu"
+              className={`${mobileOpen ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] flex-col gap-4 overflow-y-auto border-t border-slate-800 bg-slate-950/95 px-6 py-4 md:contents`}
+            >
+              <NavTabs items={navItems} onNavigate={() => setMobileOpen(false)} />
+              <div className="flex justify-center border-t border-slate-800/80 pt-4 md:flex-1 md:justify-end md:border-0 md:pt-0">
+                <ResumeButton onClick={() => setMobileOpen(false)} />
               </div>
-
-              <button
-                className="md:hidden p-2 rounded-md text-slate-300 hover:text-white hover:bg-slate-800/60 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                onClick={() => setMobileOpen(!mobileOpen)}
-                aria-label="Toggle navigation menu"
-                aria-expanded={mobileOpen}
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d={mobileOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
-                  />
-                </svg>
-              </button>
             </div>
           </div>
-
-          {/* Mobile menu */}
-          {mobileOpen && (
-            <div className="md:hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur-lg">
-              <div className="px-6 py-4 flex flex-col gap-3">
-                <a
-                  href="#home"
-                  className="py-1 text-slate-300 hover:text-white transition"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileOpen(false);
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }}
-                >
-                  Home
-                </a>
-                <a
-                  href="#about"
-                  className="py-1 text-slate-300 hover:text-white transition"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileOpen(false);
-                    const el = document.getElementById("about");
-                    if (el) {
-                      const top = el.getBoundingClientRect().top + window.pageYOffset - 85;
-                      window.scrollTo({ top, behavior: "smooth" });
-                    }
-                  }}
-                >
-                  About Me
-                </a>
-                <a
-                  href="#projects"
-                  className="py-1 text-slate-300 hover:text-white transition"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileOpen(false);
-                    const el = document.getElementById("projects");
-                    if (el) {
-                      const top = el.getBoundingClientRect().top + window.pageYOffset - 85;
-                      window.scrollTo({ top, behavior: "smooth" });
-                    }
-                  }}
-                >
-                  Projects
-                </a>
-                <a
-                  href="#certifications"
-                  className="py-1 text-slate-300 hover:text-white transition"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileOpen(false);
-                    const el = document.getElementById("certifications");
-                    if (el) {
-                      const top = el.getBoundingClientRect().top + window.pageYOffset - 85;
-                      window.scrollTo({ top, behavior: "smooth" });
-                    }
-                  }}
-                >
-                  Certifications
-                </a>
-                <a
-                  href="#contact"
-                  className="py-1 text-slate-300 hover:text-white transition"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileOpen(false);
-                    const el = document.getElementById("contact");
-                    if (el) {
-                      const top = el.getBoundingClientRect().top + window.pageYOffset - 85;
-                      window.scrollTo({ top, behavior: "smooth" });
-                    }
-                  }}
-                >
-                  Contact
-                </a>
-                <div className="mt-3 pt-3 border-t border-slate-800/80 flex justify-center">
-                  <ResumeButton
-                    href="https://drive.google.com/uc?export=download&id=1rczEFeuyN_a_3YW6qSv4gpVPrOtyifkk"
-                    onClick={() => setMobileOpen(false)}
-                  />
-                </div>
-              </div>
-            </div>
-          )}
         </header>
 
         {/* Main */}
@@ -514,7 +265,7 @@ export default function App() {
           {/* Hero */}
           <section
             id="home"
-            className="scroll-mt-20 min-h-[calc(100vh-5rem)] flex items-center grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 py-8 snap-section"
+            className="items-center grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 py-8"
           >
             <div className="lg:col-span-7 flex flex-col justify-center">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.12] text-white tracking-tight">
@@ -579,6 +330,7 @@ export default function App() {
                 <div className="absolute -inset-2 rounded-full bg-gradient-to-tr from-indigo-500 via-sky-500 to-indigo-400 opacity-40 blur-xl pointer-events-none" />
                 <img
                   src={profileImage}
+                  fetchPriority="high"
                   alt="Profile photo of Riski Mardianto"
                   className="relative w-56 sm:w-72 md:w-80 lg:w-96 aspect-square object-cover rounded-full border-4 border-slate-700/80 shadow-[0_0_50px_rgba(99,102,241,0.25)]"
                 />
@@ -589,9 +341,9 @@ export default function App() {
           {/* About */}
           <section
             id="about"
-            className="scroll-mt-20 min-h-[calc(100vh-5rem)] flex flex-col justify-center py-6 sm:py-8 snap-section"
+            className="flex flex-col justify-center py-6 sm:py-8"
           >
-            <div className="bg-slate-900/60 backdrop-blur-md border border-slate-800/80 rounded-2xl lg:rounded-3xl p-6 sm:p-9 lg:p-12 shadow-2xl w-full">
+            <div className="bg-slate-900/95 border border-slate-800/80 rounded-2xl lg:rounded-3xl p-6 sm:p-9 lg:p-12 shadow-2xl w-full">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
                 About <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-indigo-300">Me</span>
               </h2>
@@ -653,38 +405,14 @@ export default function App() {
                     loop={true}
                     cursorColor={"#cdb5eb"}
                     style={{
-                      fontSize: 24,
+                      fontSize: "clamp(15px, 5.25vw, 24px)",
                       letterSpacing: "-.03em",
                       fontWeight: 600
                     }}
                   />
                 </div>
 
-                <div className="py-1">
-                  <InfiniteMarquee
-                    items={techStack.map((tech, index) => (
-                      <div
-                        key={index}
-                        className="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-indigo-500/50 hover:bg-slate-900/80 transition duration-200"
-                      >
-                        <img
-                          src={tech.icon}
-                          alt={tech.name}
-                          className="w-5 h-5 object-contain"
-                          loading="lazy"
-                        />
-                        <span className="font-semibold text-slate-200 text-sm sm:text-base whitespace-nowrap">
-                          {tech.name}
-                        </span>
-                      </div>
-                    ))}
-                    duration={25}
-                    gap={14}
-                    reverse={false}
-                    pauseOnHover={true}
-                    fade={true}
-                  />
-                </div>
+                <TechStack />
               </div>
             </div>
           </section>
@@ -692,9 +420,9 @@ export default function App() {
           {/* Projects */}
           <section
             id="projects"
-            className="scroll-mt-20 min-h-[calc(100vh-5rem)] flex flex-col justify-center py-6 sm:py-8 snap-section font-['Plus_Jakarta_Sans',sans-serif]"
+            className="flex flex-col justify-center py-6 sm:py-8 font-['Plus_Jakarta_Sans',sans-serif]"
           >
-            <div className="bg-slate-900/60 backdrop-blur-md border border-slate-800/80 rounded-2xl lg:rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl w-full">
+            <div className="bg-slate-900/95 border border-slate-800/80 rounded-2xl lg:rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl w-full">
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-3">
                 <div>
                   <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
@@ -706,83 +434,17 @@ export default function App() {
                 </div>
               </div>
 
-              <ExpandingPanels items={projectsData} height={500} expandRatio={4.8} />
+              <ExpandingPanels items={projectsData} height="clamp(340px, 100dvh - 380px, 500px)" expandRatio={4.8} />
             </div>
           </section>
 
-          {/* Certifications */}
-          <section
-            id="certifications"
-            className="scroll-mt-20 min-h-[calc(100vh-5rem)] flex flex-col justify-center py-4 sm:py-6 snap-section"
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-5 text-white">Certifications</h2>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-4">
-              {certifications.map((cert, idx) => (
-                <BorderBeam
-                  key={cert.id}
-                  color="#ddd3ff"
-                  secondaryColor="#7864e1"
-                  duration={6}
-                  borderWidth={1}
-                  borderRadius={14}
-                  delay={idx * 1}
-                  className="h-full flex"
-                >
-                  <a
-                    href={cert.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex flex-col items-center justify-between p-4 sm:p-4.5 bg-slate-900/50 backdrop-blur-md rounded-[14px] hover:bg-slate-800/40 transition duration-300 group h-full w-full"
-                  >
-                    <div className="flex flex-col items-center text-center w-full">
-                      {/* Logo / Icon */}
-                      <div className="w-11 h-11 flex items-center justify-center rounded-lg bg-slate-950/80 border border-slate-800 group-hover:border-indigo-500/50 transition">
-                        {typeof cert.icon === "string" ? (
-                          <img
-                            src={cert.icon}
-                            alt={cert.title}
-                            className="w-8 h-6 object-contain mx-auto"
-                            loading="lazy"
-                          />
-                        ) : cert.icon ? (
-                          cert.icon
-                        ) : (
-                          <FaAward className="w-6 h-6 text-indigo-400" aria-hidden="true" />
-                        )}
-                      </div>
-
-                      {/* Title */}
-                      <h3 className="mt-2.5 text-sm sm:text-base font-semibold text-white text-center group-hover:text-indigo-400 transition leading-snug line-clamp-2">
-                        {cert.title}
-                      </h3>
-
-                      {/* Description */}
-                      <p className="text-xs sm:text-sm text-slate-400 mt-1.5 text-center leading-relaxed line-clamp-2">
-                        {cert.description}
-                      </p>
-                    </div>
-
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-1.5 mt-3 justify-center">
-                      {cert.tags.map((tag, tagIdx) => (
-                        <span
-                          key={tagIdx}
-                          className="px-2.5 py-0.5 text-[11px] rounded-full bg-slate-950/80 text-slate-300 border border-slate-800 group-hover:border-slate-700 transition"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </a>
-                </BorderBeam>
-              ))}
-            </div>
-          </section>
+          <Certifications />
 
           {/* Contact */}
-          <Contact />
+          <Contact ready={ready} musicSrc={musicSrc} musicSlot={musicSlot} />
         </main>
+
+        {ready && <SwarmCursor />}
 
         {/* Floating Back to Top Button (Bottom-Right) */}
         <BackToTop />
@@ -791,11 +453,11 @@ export default function App() {
         <AIAssistantButton />
 
         {/* About Details Pop-up Modal */}
-        <AboutModal
-          isOpen={Boolean(aboutModalType)}
-          onClose={() => setAboutModalType(null)}
-          type={aboutModalType}
-        />
+        {aboutModalType && (
+          <Suspense fallback={null}>
+            <AboutModal type={aboutModalType} onSelect={setAboutModalType} onClose={() => setAboutModalType(null)} />
+          </Suspense>
+        )}
       </div>
     </div>
   </>

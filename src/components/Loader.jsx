@@ -1,9 +1,31 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
-const Loader = () => {
+const Loader = ({ progress, onComplete }) => {
+  const [slow, setSlow] = useState(false);
+  const leaving = progress === 100;
+
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), 12000);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <StyledWrapper aria-label="Loading portfolio" role="status">
+    <StyledWrapper
+      aria-label="Loading portfolio"
+      role="status"
+      data-phase={leaving ? 'leaving' : 'loading'}
+      onAnimationEnd={(event) => {
+        if (leaving && event.target === event.currentTarget) onComplete();
+      }}
+    >
+      <div className="load-progress">
+        <span>Loading portfolio · {progress}%</span>
+        <progress aria-label="Assets loaded" value={progress} max={100} />
+        {slow && !leaving && (
+          <button type="button" onClick={onComplete}>Continue while loading</button>
+        )}
+      </div>
       <div className="loader-container">
         <div className="box-of-star1">
           <div className="star star-position1" />
@@ -68,6 +90,49 @@ const StyledWrapper = styled.div`
   align-items: center;
   justify-content: center;
   overflow: hidden;
+
+  &[data-phase='leaving'] {
+    pointer-events: none;
+    animation: loader-exit 180ms ease-out forwards;
+  }
+
+  @keyframes loader-exit {
+    to { opacity: 0; }
+  }
+
+  .load-progress {
+    position: absolute;
+    z-index: 12;
+    width: min(220px, 70vw);
+    bottom: max(6vh, 24px);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e7ff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  progress {
+    display: block;
+    appearance: none;
+    margin-top: 10px;
+    width: 100%;
+    height: 4px;
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #334155;
+  }
+
+  progress::-webkit-progress-bar { background: #334155; }
+  progress::-webkit-progress-value { background: linear-gradient(90deg, #818cf8, #7dd3fc); }
+  progress::-moz-progress-bar { background: linear-gradient(90deg, #818cf8, #7dd3fc); }
+
+  button {
+    margin-top: 12px;
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
 
   .loader-container {
     position: relative;
@@ -405,6 +470,7 @@ const StyledWrapper = styled.div`
   }
 
   @media (prefers-reduced-motion: reduce) {
+    &[data-phase='leaving'] { animation-duration: 1ms; }
     .box-of-star1,
     .box-of-star2,
     .box-of-star3,

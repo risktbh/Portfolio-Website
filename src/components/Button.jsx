@@ -11,11 +11,7 @@ const Button = ({ text = "About Me", href = "#about", type = "type--C", onClick 
       e.preventDefault();
       const targetId = href.replace("#", "");
       const el = document.getElementById(targetId);
-      if (el) {
-        const headerOffset = 80;
-        const targetTop = el.getBoundingClientRect().top + window.pageYOffset - headerOffset;
-        window.scrollTo({ top: targetTop, behavior: "smooth" });
-      }
+      el?.scrollIntoView({ block: "start" });
     }
   };
 

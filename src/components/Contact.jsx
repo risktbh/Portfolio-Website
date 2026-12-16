@@ -1,7 +1,8 @@
-import React from "react";
-import { motion as Motion } from "framer-motion";
 import styled from "styled-components";
+import { FiBriefcase, FiCheck, FiMapPin, FiMonitor } from "react-icons/fi";
+import { GiEarthAsiaOceania } from "react-icons/gi";
 import MusicPlayer from "./MusicPlayer";
+import styles from "./Contact.module.css";
 
 const StyledWrapper = styled.div`
   display: inline-flex;
@@ -87,6 +88,10 @@ const StyledWrapper = styled.div`
     transform: scale(0.96);
   }
 
+  @media (max-width: 360px) {
+    a, button { padding: 0 7px; height: 36px; font-size: 13px; }
+  }
+
   @keyframes fly-1 {
     from {
       transform: translateY(0.1em);
@@ -158,34 +163,119 @@ const ContactButton = ({ href, text = "Send", onClick }) => {
   );
 };
 
-export default function Contact() {
+const workDetails = [
+  {
+    label: "Work Preference",
+    icon: <FiMonitor aria-hidden="true" />,
+    options: ["Remote", "Hybrid", "On-site"],
+    theme: styles.preference,
+  },
+  {
+    label: "Employment Type",
+    icon: <FiBriefcase aria-hidden="true" />,
+    options: ["Full-time", "Freelance", "Contract"],
+    theme: styles.employment,
+  },
+];
+
+function LocationGlobe() {
+  return (
+    <svg viewBox="0 0 240 176" className={styles.globe} aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="contact-land" width="3" height="3" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="1.05" fill="#8edcff" />
+        </pattern>
+        <radialGradient id="contact-ocean" cx="34%" cy="24%" r="80%">
+          <stop stopColor="#273b86" />
+          <stop offset=".7" stopColor="#122754" />
+          <stop offset="1" stopColor="#0a1431" />
+        </radialGradient>
+        <linearGradient id="contact-rim" x2=".3" y2="1">
+          <stop stopColor="#93e4ff" />
+          <stop offset="1" stopColor="#6366f1" stopOpacity=".25" />
+        </linearGradient>
+        <radialGradient id="contact-beacon">
+          <stop stopColor="#e0faff" />
+          <stop offset=".27" stopColor="#38bdf8" stopOpacity=".75" />
+          <stop offset="1" stopColor="#38bdf8" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <g fill="#bae6fd">
+        <circle cx="24" cy="50" r="1.4" />
+        <circle cx="54" cy="20" r="1" />
+        <circle cx="177" cy="12" r="1" />
+        <circle cx="216" cy="77" r="1.4" />
+        <path d="m196 25 1.3 4.7L202 31l-4.7 1.3L196 37l-1.3-4.7L190 31l4.7-1.3Z" />
+      </g>
+      <circle cx="120" cy="101" r="91" fill="url(#contact-land)" />
+      <GiEarthAsiaOceania x="16" y="-3" size={208} fill="url(#contact-ocean)" />
+      <g fill="none" stroke="#7dd3fc" strokeWidth=".7" opacity=".3">
+        <ellipse cx="120" cy="101" rx="39" ry="91" />
+        <ellipse cx="120" cy="101" rx="71" ry="91" />
+        <path d="M120 10v182M29 101h182M39 60q81-26 162 0M39 142q81 26 162 0" />
+      </g>
+      <circle cx="120" cy="101" r="91" stroke="url(#contact-rim)" strokeWidth="1.5" fill="none" />
+      <path d="M33 104C-77 236 304 60 204 64" stroke="#818cf8" strokeWidth="1.3" fill="none" />
+      <path d="M34 70Q71 56 112 123T213 89" stroke="#bae6fd" strokeDasharray="3 4" fill="none" />
+      <g transform="translate(112 123)">
+        <circle r="30" fill="url(#contact-beacon)" />
+        <circle r="12" fill="none" stroke="#bae6fd" />
+        <circle r="5" fill="white" stroke="#38bdf8" strokeWidth="2" />
+      </g>
+    </svg>
+  );
+}
+
+function ContactDetails() {
+  return (
+    <dl className={styles.details}>
+      <div className={styles.location}>
+        <dt><FiMapPin aria-hidden="true" />Location</dt>
+        <dd>
+          Indonesia <span className={styles.flag} aria-hidden="true" />
+          <LocationGlobe />
+        </dd>
+      </div>
+      {workDetails.map(({ label, icon, options, theme }) => (
+        <div key={label} className={theme}>
+          <dt>{icon}{label}</dt>
+          <dd>
+            <ul className={styles.options}>
+              {options.map(option => (
+                <li key={option}><FiCheck aria-hidden="true" />{option}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export default function Contact({ ready, musicSrc, musicSlot }) {
   const emailAddress = "mardiantoriski5@gmail.com";
 
   const getInTouchHref = `mailto:${emailAddress}?subject=Portfolio%20Inquiry&body=Hi%20Riski,%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20regarding...`;
 
   return (
-    <Motion.section
+    <section
       id="contact"
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7 }}
-      viewport={{ once: true }}
-      className="scroll-mt-20 min-h-[calc(100vh-5rem)] flex flex-col justify-between py-6 sm:py-8 w-full snap-section"
+      className="flex flex-col justify-between py-3 sm:py-6 w-full"
     >
-      <div className="bg-slate-900/60 backdrop-blur-md border border-slate-800/80 rounded-2xl p-6 sm:p-8 shadow-2xl w-full my-auto">
+      <div className="bg-slate-900/95 border border-slate-800/80 rounded-2xl lg:rounded-3xl p-4 sm:p-7 lg:p-8 shadow-2xl w-full my-auto">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-slate-800/80">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-5 pb-3 sm:pb-6 border-b border-slate-800/80">
           <div>
-            <h2 className="text-3xl font-bold text-white tracking-tight">Contact</h2>
-            <p className="mt-2 text-slate-300 text-base max-w-xl">
-              Ready to collaborate or discuss opportunities? Connect directly through the channels below.
+            <h2 className="text-3xl lg:text-4xl xl:text-[42px] font-extrabold text-white tracking-tight">Contact</h2>
+            <p className="mt-2 text-slate-300 text-sm sm:text-base max-w-xl">
+              Ready to collaborate or discuss opportunities?
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-sm font-medium">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4 md:shrink-0">
+            <div className="inline-flex items-center gap-1.5 px-2 sm:gap-2 sm:px-4 py-2 rounded-full bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-medium">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
               </span>
               <span>Open to Opportunities</span>
@@ -195,75 +285,15 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* Contact Body: Vertical Cards (Left) + Music Player (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center mt-8">
-          {/* Left Column: 3 Contact Cards Stacked Vertically */}
-          <div className="lg:col-span-7 flex flex-col gap-4 w-full">
-            {/* 1. Location */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/60 border border-slate-800/80 hover:border-indigo-500/30 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0">
-                  <img
-                    src="https://cdn.simpleicons.org/googlemaps/4285F4"
-                    alt="Google Maps"
-                    className="w-5 h-5 object-contain"
-                    loading="lazy"
-                  />
-                </div>
-                <div>
-                  <div className="text-xs uppercase tracking-wider text-slate-400 font-semibold">Location</div>
-                  <div className="text-white font-medium text-base">Indonesia</div>
-                </div>
-              </div>
-            </div>
-
-            {/* 2. Work Preference */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/60 border border-slate-800/80 hover:border-indigo-500/30 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0">
-                  <img
-                    src="https://cdn.simpleicons.org/googlemeet/00897B"
-                    alt="Google Meet"
-                    className="w-5 h-5 object-contain"
-                    loading="lazy"
-                  />
-                </div>
-                <div>
-                  <div className="text-xs uppercase tracking-wider text-slate-400 font-semibold">Work Preference</div>
-                  <div className="text-white font-medium text-base">Remote, Hybrid, On-site</div>
-                </div>
-              </div>
-            </div>
-
-            {/* 3. Employment Type */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/60 border border-slate-800/80 hover:border-indigo-500/30 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0">
-                  <img
-                    src="https://cdn.simpleicons.org/upwork/14A800"
-                    alt="Upwork"
-                    className="w-5 h-5 object-contain"
-                    loading="lazy"
-                  />
-                </div>
-                <div>
-                  <div className="text-xs uppercase tracking-wider text-slate-400 font-semibold">Employment Type</div>
-                  <div className="text-white font-medium text-base">Full-time, Freelance, Contract</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Interactive Music Player */}
-          <div className="lg:col-span-5 flex justify-center items-center w-full">
-            <MusicPlayer />
-          </div>
+        <div className={styles.body}>
+          <ContactDetails />
+          <MusicPlayer ready={ready} musicSrc={musicSrc} musicSlot={musicSlot} />
         </div>
       </div>
 
-      <footer className="pt-4 pb-2 text-center text-slate-400 text-xs sm:text-sm">
+      <footer className="py-2 sm:pt-4 px-14 max-[360px]:px-16 sm:px-12 text-center text-slate-400 text-xs sm:text-sm">
         © {new Date().getFullYear()} Riski Mardianto. Built with React and Tailwind CSS.
       </footer>
-    </Motion.section>
+    </section>
   );
 }

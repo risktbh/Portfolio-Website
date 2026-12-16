@@ -155,10 +155,6 @@ const AIChatBox = ({ isOpen, onClose }) => {
     }
   };
 
-  const handleQuickPrompt = (promptText) => {
-    sendMessage(promptText);
-  };
-
   if (!isOpen) return null;
 
   return (
@@ -197,31 +193,6 @@ const AIChatBox = ({ isOpen, onClose }) => {
                 <div className="line one" />
                 <div className="line two" />
               </div>
-            </div>
-
-            {/* Quick Prompts Bar */}
-            <div className="quick-prompts">
-              <button
-                type="button"
-                className="chip"
-                onClick={() => handleQuickPrompt('Tell me about Featured Projects')}
-              >
-                🚀 Projects
-              </button>
-              <button
-                type="button"
-                className="chip"
-                onClick={() => handleQuickPrompt('What is your Tech Stack?')}
-              >
-                ⚡ Skills
-              </button>
-              <button
-                type="button"
-                className="chip"
-                onClick={() => handleQuickPrompt('How can I contact Riski?')}
-              >
-                📬 Contact
-              </button>
             </div>
 
             {/* Messages Area with alternating chat bands */}
@@ -411,40 +382,6 @@ const StyledWrapper = styled.div`
 
   .line.two {
     transform: rotate(135deg);
-  }
-
-  .quick-prompts {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 10px;
-    background: #272832;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .quick-prompts::-webkit-scrollbar {
-    display: none;
-  }
-
-  .chip {
-    font-size: 10.5px;
-    font-weight: 600;
-    white-space: nowrap;
-    padding: 3px 8px;
-    border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.07);
-    color: #cbd5e1;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .chip:hover {
-    background: rgba(99, 102, 241, 0.25);
-    color: #ffffff;
-    border-color: rgba(129, 140, 248, 0.4);
   }
 
   /* Refined dark background matching ChatGPT UI */

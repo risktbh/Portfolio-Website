@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import styled from 'styled-components';
-import AIChatBox from './AIChatBox';
+
+const AIChatBox = lazy(() => import('./AIChatBox'));
 
 const AIAssistantButton = ({ onClick }) => {
-  const [chatOpen, setChatOpen] = useState(false);
+  // Mount on first use and retain the conversation when the chat is closed.
+  const [chatOpen, setChatOpen] = useState(null);
 
   const handleButtonClick = (e) => {
     if (onClick) {
@@ -110,7 +112,11 @@ const AIAssistantButton = ({ onClick }) => {
       </StyledWrapper>
 
       {/* Floating ChatGPT-style AI Assistant Chat Box */}
-      <AIChatBox isOpen={chatOpen} onClose={() => setChatOpen(false)} />
+      {chatOpen !== null && (
+        <Suspense fallback={null}>
+          <AIChatBox isOpen={chatOpen} onClose={() => setChatOpen(false)} />
+        </Suspense>
+      )}
     </>
   );
 };
@@ -155,8 +161,6 @@ const StyledWrapper = styled.div`
     min-width: 260px;
     max-width: 300px;
     background: rgba(15, 23, 42, 0.94);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 14px 16px;

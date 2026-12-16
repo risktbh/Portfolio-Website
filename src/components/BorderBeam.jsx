@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
+import useInView from '../hooks/useInView';
 
 const BorderBeam = ({
   children = "Border Beam",
@@ -14,8 +15,10 @@ const BorderBeam = ({
   style = {},
   ...props
 }) => {
+  const [cardRef, visible] = useInView({ margin: "60px" });
   return (
     <BeamWrapper
+      ref={cardRef}
       className={`relative ${className}`}
       $borderRadius={borderRadius}
       $borderWidth={borderWidth}
@@ -30,9 +33,11 @@ const BorderBeam = ({
       }}
       {...props}
     >
-      <div className="border-beam-track" aria-hidden="true">
-        <div className="border-beam-light" />
-      </div>
+      {visible && (
+        <div className="border-beam-track" aria-hidden="true">
+          <div className="border-beam-light" />
+        </div>
+      )}
       <div className="border-beam-content">
         {children}
       </div>
@@ -73,9 +78,6 @@ const BeamWrapper = styled.div`
     height: ${props => props.$size}px;
     offset-path: rect(0 100% 100% 0 round ${props => props.$borderRadius}px);
     offset-anchor: 50% 50%;
-    will-change: offset-distance;
-    transform: translate3d(0, 0, 0);
-    backface-visibility: hidden;
     animation: border-beam-loop ${props => props.$duration}s linear infinite;
     animation-delay: -${props => props.$delay}s;
     background: radial-gradient(
@@ -85,7 +87,6 @@ const BeamWrapper = styled.div`
       rgba(120, 100, 225, 0.2) 70%,
       transparent 85%
     );
-    filter: drop-shadow(0 0 8px ${props => props.$color});
   }
 
   .border-beam-content {

@@ -6,17 +6,17 @@ A modern, high-performance developer portfolio built with React 19, Vite, and Ta
 
 ## Overview
 
-This portfolio website highlights production-grade software engineering projects, professional experience, academic background, and certifications. Engineered with a futuristic dark space aesthetic, glassmorphic UI elements, smooth micro-interactions, and pre-cached asset delivery for an instantaneous browsing experience.
+This portfolio presents software projects, professional experience, education, and certifications against an animated star field.
 
 ---
 
 ## Key Features
 
-- **Astronaut Preloader with Memory Decoding**: Custom animated CSS astronaut entrance loader paired with an asset preloader. Utilizes `img.decode()` and `Promise.allSettled` to download and decompress high-resolution project panoramas, modal photography, and vector icons into browser cache before rendering, eliminating layout shifts and image pop-in delay.
+- **Asset loading** tracks image decoding, web fonts, the music download and interactive modules. A failed asset does not block the page. After 12 seconds, visitors can choose to enter while remaining requests finish.
 - **Interactive Expanding Project Panels**: Interactive accordion-style showcase displaying featured projects with widescreen panorama previews, tech stack badges, and unified layout frames.
 - **Detailed Pop-up Modals**: Rich dialogs for Education & Academic Background (including undergraduate thesis repository), Professional Career Timeline, and Core Technical Competencies.
-- **Ambient Background Audio Player**: Floating retro audio component with play/pause, seek scrub bar, 10-second skip controls, and loop functionality.
-- **Custom Header & Section Navigation**: Dynamic CirTabs navigation bar, scan-text animated branding, and section scroll handling.
+- **Background music** starts when the loader closes if the browser permits playback. Otherwise, the player retries on the first click, tap or keypress. The header and Contact controls share the same track.
+- **Section navigation** snaps one section at a time and keeps tall content readable on small screens. GooeyNav highlights the current section and provides a static highlight for mobile menus, browsers without WebGL 2, and reduced-motion settings.
 - **Infinite Tech Stack Marquee**: Continuous ticker highlighting proficiency across Next.js, TypeScript, Golang, Python, LangChain, PostgreSQL, Prisma, n8n, and more.
 - **Responsive Dark Mode Design**: Tailored for mobile, tablet, and desktop viewports with deep slate gradients, radial particle backdrops, and animated border beams.
 
@@ -55,6 +55,16 @@ This portfolio website highlights production-grade software engineering projects
 
 ---
 
+## Certifications
+
+Add entries to `src/data/certifications.js` in display order. Give each entry a unique `id`, a `title`, a `category`, a short `description` and an array of `skills`. The section derives its filters and page count from the list, with four entries per page.
+
+Optional fields include `issuer`, `issued`, `expires`, `credentialId` and an HTTPS `verifyUrl` from the issuer. Enter dates as you want them displayed. Use only information intended for public display.
+
+Import the original certificate as `image` and optionally add a smaller `thumbnail` or a separate `courseDetails` image to the same entry. The loader prepares each image once. The dialog lets visitors open the original file. An entry without an image uses an illustrated emblem.
+
+For PDF certificates, import the original as `pdf` and a rendered first page as `image`. Set `orientation: "portrait"` for a vertical page. The gallery preloads the preview and opens the original PDF on request. To generate the preview with Poppler, run `pdftoppm -f 1 -l 1 -singlefile -scale-to 1440 -png input.pdf preview` in the asset folder.
+
 ## Project Structure
 
 ```text
@@ -74,12 +84,14 @@ Portfolio-Website/
 │   │   ├── BackToTop.jsx      # Floating scroll-to-top circular button
 │   │   ├── BorderBeam.jsx     # Animated gradient border highlight
 │   │   ├── Button.jsx         # Custom interactive action button
+│   │   ├── Certifications.jsx # Filtered list, selected credential and preview dialog
 │   │   ├── Contact.jsx        # Contact section with 'Engage' action button
 │   │   ├── ExpandingPanels.jsx# Featured projects accordion panels
 │   │   ├── InfiniteMarquee.jsx# Tech stack ticker component
 │   │   ├── Loader.jsx         # Astronaut entrance loader animation
 │   │   ├── MusicPlayer.jsx    # Custom audio player component
-│   │   ├── NavTabs.jsx        # CirTabs circular navigation bar
+│   │   ├── GooeyNav.jsx       # Responsive section links and active indicator
+│   │   ├── NavTabs.jsx        # Section selection and scroll tracking
 │   │   ├── Pattern.jsx        # Starry night background canvas
 │   │   ├── ResumeButton.jsx   # 'Download CV' action button
 │   │   ├── ScanText.jsx       # Glowing text beam scan effect

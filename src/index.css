@@ -16,8 +16,35 @@
 }
 
 html {
+  --header-height: calc(4.25rem + 1px);
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: var(--header-height);
+  scroll-snap-type: y mandatory;
+}
+
+@media (min-width: 768px) {
+  html {
+    --header-height: calc(4.75rem + 1px);
+  }
+}
+
+html:has(#root > [data-phase]) {
+  overflow: hidden;
+}
+
+.site-header {
+  height: var(--header-height);
+}
+
+main > section {
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100dvh - var(--header-height));
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+[role="dialog"] * {
+  overscroll-behavior-y: contain;
 }
 
 @media (prefers-reduced-motion: reduce) {

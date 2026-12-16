@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
+import useInView from '../hooks/useInView';
 
 const InfiniteMarquee = ({
   items = [],
@@ -10,8 +11,11 @@ const InfiniteMarquee = ({
   fade = true,
   className = '',
 }) => {
+  const [marqueeRef, visible] = useInView({ margin: "100px" });
   return (
     <MarqueeWrapper
+      ref={marqueeRef}
+      data-visible={visible}
       $duration={duration}
       $reverse={reverse}
       $pauseOnHover={pauseOnHover}
@@ -63,11 +67,12 @@ const MarqueeWrapper = styled.div`
   .marquee-track {
     display: flex;
     width: max-content;
-    will-change: transform;
-    transform: translate3d(0, 0, 0);
-    backface-visibility: hidden;
     animation: marquee ${({ $duration }) => $duration}s linear infinite;
     ${({ $reverse }) => $reverse && `animation-direction: reverse;`}
+  }
+
+  &[data-visible="false"] .marquee-track {
+    animation-play-state: paused;
   }
 
   ${({ $pauseOnHover }) =>

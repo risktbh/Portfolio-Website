@@ -1,0 +1,176 @@
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 2.4vw, 36px);
+  margin-top: 24px;
+  container: contact / inline-size;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+  gap: 14px;
+}
+
+.location { --accent: 103 208 255; grid-row: span 2; }
+.preference { --accent: 166 156 255; }
+.employment { --accent: 94 226 212; }
+
+.details > div {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid rgb(var(--accent) / 28%);
+  background:
+    radial-gradient(ellipse at top left, rgb(var(--accent) / 14%), transparent 80%),
+    #091225;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%);
+  container-type: inline-size;
+}
+
+.details > div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(rgb(var(--accent) / 32%) 1px, transparent 1.2px) 0 0 / 10px 10px;
+  mask-image: radial-gradient(ellipse 42% 95% at top right, black, transparent);
+}
+
+.details dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgb(var(--accent));
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.details dt svg {
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border: 1px solid rgb(var(--accent) / 28%);
+  border-radius: 11px;
+  background: rgb(var(--accent) / 10%);
+}
+
+.location dd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: clamp(23px, 13cqi, 30px);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+  color: white;
+}
+
+.flag {
+  width: .92em;
+  aspect-ratio: 3 / 2;
+  border-radius: 3px;
+  background: linear-gradient(#f43f52 50%, #fff 50%);
+}
+
+.globe {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -3px;
+  transform: translateX(-50%);
+  width: 110%;
+  height: 60%;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.options li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgb(var(--accent) / 22%);
+  border-radius: 9px;
+  padding: 6px 10px;
+  color: #f1f5ff;
+  background: rgb(var(--accent) / 9%);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.options svg {
+  color: rgb(var(--accent));
+  stroke-width: 2.6;
+}
+
+@media (hover: hover) {
+  .details > div:hover {
+    border-color: rgb(var(--accent) / 64%);
+    box-shadow: 0 4px 24px -10px rgb(var(--accent) / 42%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .details > div { transition: border-color .2s, box-shadow .2s; }
+  .globe { transition: transform .35s ease-out; }
+  .location:hover .globe { transform: translateX(-50%) scale(1.045); }
+}
+
+@container (max-width: 332px) {
+  .options { gap: 6px; }
+  .options li { padding-inline: 7px; font-size: 13px; }
+}
+
+@container (max-width: 280px) {
+  .options li { padding-inline: 4px; gap: 3px; font-size: 12px; }
+}
+
+@container (max-width: 245px) {
+  .options { gap: 3px; }
+  .options li { font-size: 11px; padding-inline: 3px; }
+  .options svg { display: none; }
+}
+
+@media (max-width: 1023px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 639px) {
+  .body { gap: 16px; margin-top: 16px; }
+}
+
+@container contact (max-width: 480px) {
+  .details { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .details > div { padding: 12px 14px; }
+  .details dt svg { width: 28px; height: 28px; padding: 5px; border-radius: 9px; }
+  .location { grid-row: auto; }
+  .location dd { margin-top: 7px; font-size: 24px; }
+  .globe {
+    left: 80%;
+    height: 110%;
+    width: 45%;
+    bottom: -15%;
+  }
+  .options { margin-top: 8px; }
+}
+
+@container contact (max-width: 300px) {
+  .details > div { padding: 12px; }
+  .details dt { font-size: 11px; gap: 8px; }
+  .location dd { font-size: 21px; }
+  .globe { left: 85%; }
+}

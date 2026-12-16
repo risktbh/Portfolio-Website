@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import useInView from '../hooks/useInView';
 
 const TypewriterText = ({
   phrases = [
@@ -25,9 +26,10 @@ const TypewriterText = ({
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [currentText, setCurrentText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
+  const [textRef, visible] = useInView();
 
   useEffect(() => {
-    if (!phrases || phrases.length === 0) return;
+    if (!visible || !phrases?.length) return;
 
     const currentPhrase = phrases[phraseIndex] || "";
     let timeoutId;
@@ -58,10 +60,11 @@ const TypewriterText = ({
     }
 
     return () => clearTimeout(timeoutId);
-  }, [currentText, isDeleting, phraseIndex, phrases, typingSpeed, deletingSpeed, pause, loop]);
+  }, [visible, currentText, isDeleting, phraseIndex, phrases, typingSpeed, deletingSpeed, pause, loop]);
 
   return (
     <div
+      ref={textRef}
       className={`inline-flex items-center flex-wrap leading-tight ${className}`}
       style={style}
     >
