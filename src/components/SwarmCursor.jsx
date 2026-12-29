@@ -5,7 +5,7 @@ const SPREAD = 42;
 const TAU = Math.PI * 2;
 const COLORS = ["#818cf8", "#a5b4fc", "#7dd3fc", "#e0f2fe"];
 const TARGETS = 'a[href], button, [role="button"], [role="tab"], [data-swarm-target]';
-const IGNORE = 'input, textarea, select, [contenteditable="true"], :disabled, [aria-disabled="true"], [role="dialog"]';
+const IGNORE = 'input, textarea, select, [contenteditable="true"], :disabled, [aria-disabled="true"], [role="dialog"], [data-swarm-ignore]';
 
 function createStar(_, index) {
   const depth = Math.random();

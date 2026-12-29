@@ -14,8 +14,9 @@ This portfolio presents software projects, professional experience, education, a
 
 - **Asset loading** tracks image decoding, web fonts, the music download and interactive modules. A failed asset does not block the page. After 12 seconds, visitors can choose to enter while remaining requests finish.
 - **Interactive Expanding Project Panels**: Interactive accordion-style showcase displaying featured projects with widescreen panorama previews, tech stack badges, and unified layout frames.
-- **Detailed Pop-up Modals**: Rich dialogs for Education & Academic Background (including undergraduate thesis repository), Professional Career Timeline, and Core Technical Competencies.
-- **Background music** starts when the loader closes if the browser permits playback. Otherwise, the player retries on the first click, tap or keypress. The header and Contact controls share the same track.
+- **About Me** opens three independent dialogs. Experience shows a career timeline, Specialties groups skills by topic, and Education pairs a graduation photo with degree details, coursework and a thesis link.
+- **Background music** starts when the loader closes if the browser permits playback. Otherwise, the player retries on the first click, tap or keypress. Use the speaker button in the header to play or pause.
+- **Contact** provides direct email and profile links and local times across Indonesia. The map marks [Purworejo Regency](https://id.wikipedia.org/wiki/Kabupaten_Purworejo) in Central Java using simplified [Natural Earth outlines](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/) stored locally.
 - **Section navigation** snaps one section at a time and keeps tall content readable on small screens. GooeyNav highlights the current section and provides a static highlight for mobile menus, browsers without WebGL 2, and reduced-motion settings.
 - **Infinite Tech Stack Marquee**: Continuous ticker highlighting proficiency across Next.js, TypeScript, Golang, Python, LangChain, PostgreSQL, Prisma, n8n, and more.
 - **Responsive Dark Mode Design**: Tailored for mobile, tablet, and desktop viewports with deep slate gradients, radial particle backdrops, and animated border beams.
@@ -79,22 +80,27 @@ Portfolio-Website/
 │   │   ├── Dokar/             # Dokar platform screenshots
 │   │   ├── belanjatech.png    # BelanjaTech panorama screenshot
 │   │   ├── elevatehr.png      # ElevateHR panorama screenshot
-│   │   ├── popending.png      # PO Pending procurement simulator poster
+│   │   ├── kpowl-cover.webp   # OWL Learning Hub cover for PT Krakatau Posco
+│   │   ├── popending.webp     # PO Pending pixel art poster
 │   │   ├── profile.jpg        # Profile photo
 │   │   ├── wisuda.jpg         # Academic modal portrait
 │   │   └── music.mp3          # Background soundtrack
 │   ├── components/            # Reusable UI components
 │   │   ├── AboutCard.jsx      # Interactive summary cards for about section
-│   │   ├── AboutModal.jsx     # Detail pop-up modal dialogs
+│   │   ├── AboutModal.jsx     # Shared native dialog behavior
+│   │   ├── ExperienceDialog.jsx # Career timeline
+│   │   ├── SpecialtiesDialog.jsx # Expandable skill groups
+│   │   ├── EducationDialog.jsx # Graduation photo, thesis and coursework
 │   │   ├── BackToTop.jsx      # Floating scroll-to-top circular button
 │   │   ├── BorderBeam.jsx     # Animated gradient border highlight
 │   │   ├── Button.jsx         # Custom interactive action button
 │   │   ├── Certifications.jsx # Filtered list, selected credential and preview dialog
-│   │   ├── Contact.jsx        # Contact section with 'Engage' action button
+│   │   ├── Contact.jsx        # Contact links, email and work preferences
+│   │   ├── LocationDisplay.jsx # Indonesia map, Purworejo marker and local clocks
 │   │   ├── ExpandingPanels.jsx# Featured projects accordion panels
 │   │   ├── InfiniteMarquee.jsx# Tech stack ticker component
 │   │   ├── Loader.jsx         # Astronaut entrance loader animation
-│   │   ├── MusicPlayer.jsx    # Custom audio player component
+│   │   ├── MusicPlayer.jsx    # Background audio and header control
 │   │   ├── GooeyNav.jsx       # Responsive section links and active indicator
 │   │   ├── NavTabs.jsx        # Section selection and scroll tracking
 │   │   ├── Pattern.jsx        # Starry night background canvas

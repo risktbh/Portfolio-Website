@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 
-const BackToTop = () => {
+const BackToTop = ({ className }) => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -27,7 +27,7 @@ const BackToTop = () => {
   };
 
   return (
-    <StyledWrapper $visible={visible}>
+    <StyledWrapper className={className} $visible={visible}>
       <button
         className="button"
         onClick={scrollToHome}
@@ -46,7 +46,7 @@ const BackToTop = () => {
 const StyledWrapper = styled.div`
   position: fixed;
   bottom: 5.75rem;
-  right: 1.5rem;
+  right: 8px;
   z-index: 50;
   opacity: ${props => (props.$visible ? 1 : 0)};
   pointer-events: ${props => (props.$visible ? 'auto' : 'none')};
@@ -55,12 +55,17 @@ const StyledWrapper = styled.div`
 
   @media (min-width: 640px) {
     bottom: 6.25rem;
-    right: 2rem;
+  }
+
+  /* Sit alongside the assistant below the full-width panels. */
+  @media (min-width: 768px) {
+    bottom: 2rem;
+    right: 5rem;
   }
 
   .button {
-    width: 50px;
-    height: 50px;
+    width: clamp(44px, 4.5vw, 50px);
+    aspect-ratio: 1;
     border-radius: 50%;
     background-color: rgb(20, 20, 20);
     border: 1px solid rgba(180, 160, 255, 0.3);

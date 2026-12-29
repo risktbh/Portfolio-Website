@@ -89,68 +89,66 @@ export default function Certifications() {
 
   return (
     <section id="certifications" aria-labelledby="certifications-title" className={styles.section}>
-      <div className={styles.surface}>
-        <div className={styles.header}>
-          <h2 id="certifications-title" className="text-3xl lg:text-4xl xl:text-[42px] font-extrabold tracking-tight text-white">
-            Certifications
-          </h2>
-          <div className={styles.filters} role="group" aria-label="Filter certifications">
-            {categories.map(name => (
-              <button type="button" key={name} aria-pressed={name === category}
-                onClick={() => { setCategory(name); setIndex(0); }}>
-                {name}{name === "All" && <span>{certifications.length}</span>}
-              </button>
-            ))}
-          </div>
+      <header className={styles.header}>
+        <h2 id="certifications-title" className="text-3xl lg:text-4xl xl:text-[42px] font-extrabold tracking-tight text-white">
+          Certifications
+        </h2>
+        <div className={styles.filters} role="group" aria-label="Filter certifications">
+          {categories.map(name => (
+            <button type="button" key={name} aria-pressed={name === category}
+              onClick={() => { setCategory(name); setIndex(0); }}>
+              {name}{name === "All" && <span>{certifications.length}</span>}
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <div className={styles.layout}>
+        <div className={styles.feature} aria-live="polite" aria-atomic="true">
+          <BorderBeam className="h-full" duration={9} size={150}>
+            <Detail key={selected.id} entry={selected} onExpand={expand} />
+          </BorderBeam>
         </div>
 
-        <div className={styles.layout}>
-          <div className={styles.feature} aria-live="polite" aria-atomic="true">
-            <BorderBeam className="h-full" duration={9} size={150}>
-              <Detail key={selected.id} entry={selected} onExpand={expand} />
-            </BorderBeam>
-          </div>
-
-          <div className={styles.browser}>
-            <ul className={styles.list} aria-label="Certifications">
-              {rows.map((entry, row) => (
-                <li key={entry.id}>
-                  <button type="button" className={styles.row} data-category={entry.category}
-                    aria-pressed={entry === selected} onClick={() => selectRow(row)}>
-                    <span className={styles.logo}><CredentialMark entry={entry} /></span>
-                    <span className="min-w-0">
-                      <span className={styles.name}>{entry.listTitle || entry.title}</span>
-                      <span className={styles.meta}>
-                        {entry.issuer || entry.category}
-                        {entry.issued && <> · <span className="whitespace-nowrap">{entry.issued}</span></>}
-                      </span>
+        <div className={styles.browser}>
+          <ul className={styles.list} aria-label="Certifications">
+            {rows.map((entry, row) => (
+              <li key={entry.id}>
+                <button type="button" className={styles.row} data-category={entry.category}
+                  aria-pressed={entry === selected} onClick={() => selectRow(row)}>
+                  <span className={styles.logo}><CredentialMark entry={entry} /></span>
+                  <span className="min-w-0">
+                    <span className={styles.name}>{entry.listTitle || entry.title}</span>
+                    <span className={styles.meta}>
+                      {entry.issuer || entry.category}
+                      {entry.issued && <> · <span className="whitespace-nowrap">{entry.issued}</span></>}
                     </span>
-                    <FiChevronRight aria-hidden="true" />
+                  </span>
+                  <FiChevronRight aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className={styles.footer}>
+            <span role="status">
+              {pages > 1 ? `${range} of ${results.length}` :
+                results.length === 1 ? "1 certification" : `${results.length} certifications`}
+            </span>
+            {pages > 1 && (
+              <nav aria-label="Certification pages" className={styles.pages}>
+                <button type="button" disabled={page === 0} aria-label="Previous page"
+                  onClick={() => setIndex(start - PAGE_SIZE)}><FiChevronLeft /></button>
+                {Array.from({ length: pages }, (_, number) => (
+                  <button type="button" key={number} aria-label={`Page ${number + 1}`}
+                    aria-current={page === number ? "page" : undefined}
+                    onClick={() => setIndex(number * PAGE_SIZE)}>
+                    {number + 1}
                   </button>
-                </li>
-              ))}
-            </ul>
-            <div className={styles.footer}>
-              <span role="status">
-                {pages > 1 ? `${range} of ${results.length}` :
-                  results.length === 1 ? "1 certification" : `${results.length} certifications`}
-              </span>
-              {pages > 1 && (
-                <nav aria-label="Certification pages" className={styles.pages}>
-                  <button type="button" disabled={page === 0} aria-label="Previous page"
-                    onClick={() => setIndex(start - PAGE_SIZE)}><FiChevronLeft /></button>
-                  {Array.from({ length: pages }, (_, number) => (
-                    <button type="button" key={number} aria-label={`Page ${number + 1}`}
-                      aria-current={page === number ? "page" : undefined}
-                      onClick={() => setIndex(number * PAGE_SIZE)}>
-                      {number + 1}
-                    </button>
-                  ))}
-                  <button type="button" disabled={page === pages - 1} aria-label="Next page"
-                    onClick={() => setIndex(start + PAGE_SIZE)}><FiChevronRight /></button>
-                </nav>
-              )}
-            </div>
+                ))}
+                <button type="button" disabled={page === pages - 1} aria-label="Next page"
+                  onClick={() => setIndex(start + PAGE_SIZE)}><FiChevronRight /></button>
+              </nav>
+            )}
           </div>
         </div>
       </div>

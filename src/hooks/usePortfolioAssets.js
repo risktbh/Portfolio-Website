@@ -53,7 +53,9 @@ export default function usePortfolioAssets() {
       decodeImage("/rocket.svg"),
       waitForFonts(signal),
       preloadTrack(),
-      import("../components/AboutModal"),
+      import("../components/ExperienceDialog"),
+      import("../components/SpecialtiesDialog"),
+      import("../components/EducationDialog"),
       import("../components/AIChatBox"),
       import("../components/gooeyNavMotion"),
     ];

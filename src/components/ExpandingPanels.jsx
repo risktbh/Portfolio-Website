@@ -161,10 +161,10 @@ export default function ExpandingPanels({
               {/* Bottom: Widescreen Panorama Screenshot Preview */}
               <div className={styles.screenshotContainer}>
                 {item.image ? (
-                  <div className={styles.screenshotFrame}>
+                  <div className={styles.screenshotFrame} data-backdrop={item.imageBackdrop}>
                     <img
                       src={item.image}
-                      alt={`${item.title} widescreen preview`}
+                      alt={item.imageAlt ?? `${item.title} widescreen preview`}
                       className={styles.screenshotImg}
                       data-fit={item.imageFit}
                       decoding="async"

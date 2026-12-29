@@ -3,7 +3,7 @@ import styled from 'styled-components';
 
 const AIChatBox = lazy(() => import('./AIChatBox'));
 
-const AIAssistantButton = ({ onClick }) => {
+const AIAssistantButton = ({ onClick, className }) => {
   // Mount on first use and retain the conversation when the chat is closed.
   const [chatOpen, setChatOpen] = useState(null);
 
@@ -17,7 +17,7 @@ const AIAssistantButton = ({ onClick }) => {
 
   return (
     <>
-      <StyledWrapper>
+      <StyledWrapper className={className}>
         <div className="tooltip-container">
           <div className="tooltip">
             <div className="profile">
@@ -124,12 +124,15 @@ const AIAssistantButton = ({ onClick }) => {
 const StyledWrapper = styled.div`
   position: fixed;
   bottom: 1.5rem;
-  right: 1.5rem;
+  right: 8px;
   z-index: 50;
 
   @media (min-width: 640px) {
     bottom: 2rem;
-    right: 2rem;
+  }
+
+  @media (min-width: 1024px) {
+    right: 14px;
   }
 
   .tooltip-container {
@@ -274,8 +277,8 @@ const StyledWrapper = styled.div`
 
   .layer {
     position: relative;
-    width: 52px;
-    height: 52px;
+    width: clamp(44px, 4.5vw, 52px);
+    aspect-ratio: 1;
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
 

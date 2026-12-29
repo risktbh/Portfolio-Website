@@ -22,6 +22,7 @@ import {
 import Button from "./components/Button";
 import ResumeButton from "./components/ResumeButton";
 import Contact from "./components/Contact";
+import MusicPlayer from "./components/MusicPlayer";
 import Pattern from "./components/Pattern";
 import SwarmCursor from "./components/SwarmCursor";
 import Loader from "./components/Loader";
@@ -32,16 +33,19 @@ import useSectionScroll from "./hooks/useSectionScroll";
 import Certifications from "./components/Certifications";
 import NavTabs from "./components/NavTabs";
 import ScanText from "./components/ScanText";
-import BackToTop from "./components/BackToTop";
-import AIAssistantButton from "./components/AIAssistantButton";
 import AboutCard from "./components/AboutCard";
 import ExpandingPanels from "./components/ExpandingPanels";
 import dokarImg from "./assets/Dokar/1.jpg";
 import elevateHrImg from "./assets/elevatehr.png";
 import belanjaTechImg from "./assets/belanjatech.png";
-import poPendingImg from "./assets/popending.png";
+import poPendingImg from "./assets/popending.webp";
+import kpOwlImg from "./assets/kpowl-cover.webp";
 
-const AboutModal = lazy(() => import("./components/AboutModal"));
+const aboutDialogs = {
+  experience: lazy(() => import("./components/ExperienceDialog")),
+  specialties: lazy(() => import("./components/SpecialtiesDialog")),
+  education: lazy(() => import("./components/EducationDialog")),
+};
 
 const navItems = [
   { label: "Home", href: "#home" },
@@ -92,7 +96,9 @@ const projectsData = [
     accentColor: "#5eead4",
     icon: <FaGamepad className="w-full h-full text-teal-400" aria-hidden="true" />,
     image: poPendingImg,
+    imageAlt: "PO Pending procurement simulator. Two colleagues compare supplier quotes in a pixel art office.",
     imageFit: "contain",
+    imageBackdrop: "night",
   },
   {
     id: 1,
@@ -120,10 +126,13 @@ const projectsData = [
     description:
       "Administered PT Krakatau Posco's OWL LMS, overseeing platform configurations and communication channels to support corporate training sessions and events.",
     background:
-      "linear-gradient(145deg, rgba(59, 7, 100, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%)",
-    accentColor: "#a855f7",
-    icon: <FaGraduationCap className="w-full h-full text-purple-400" aria-hidden="true" />,
-    image: null,
+      "linear-gradient(145deg, #184c7c, #102747 55%, #0f172a)",
+    accentColor: "#fbbf51",
+    icon: <FaGraduationCap className="w-full h-full text-amber-300" aria-hidden="true" />,
+    image: kpOwlImg,
+    imageAlt: "OWL Learning Hub for PT Krakatau Posco. A tablet shows a training video and course progress beside a yellow hard hat.",
+    imageFit: "contain",
+    imageBackdrop: "steel",
   },
   {
     id: 3,
@@ -177,11 +186,11 @@ function TechStack() {
 
 export default function App() {
   const { progress, musicSrc } = usePortfolioAssets();
-  const [musicSlot, setMusicSlot] = useState(null);
   const [ready, setReady] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButtonRef = useRef(null);
   const [aboutModalType, setAboutModalType] = useState(null);
+  const ActiveDialog = aboutDialogs[aboutModalType];
 
   useSectionScroll(navItems, ready && !mobileOpen && !aboutModalType);
 
@@ -197,7 +206,7 @@ export default function App() {
     const desktop = window.matchMedia("(min-width: 768px)");
     const close = () => setMobileOpen(false);
     const dismissOutside = (event) => {
-      if (!event.target.closest("header")) close();
+      if (!event.target.closest(".site-header")) close();
     };
     const handleEscape = (event) => {
       if (event.key !== "Escape") return;
@@ -229,7 +238,7 @@ export default function App() {
       <div className="relative z-10 flex flex-col min-h-screen">
         {/* Header */}
         <header className="site-header sticky top-0 z-30 bg-slate-950/95 border-b border-slate-800/80">
-          <div className="w-full px-4 sm:px-8 md:px-3 lg:px-12 py-3.5 flex items-center justify-between gap-x-2 lg:gap-x-4 relative">
+          <div className="site-frame py-3.5 flex items-center justify-between gap-x-2 lg:gap-x-4 relative">
             {/* Left: Tulisan Portfolio di pojok kiri */}
             <div className="flex-1 flex items-center gap-3 md:gap-2 lg:gap-4">
               <a
@@ -251,7 +260,9 @@ export default function App() {
                   paused={false}
                 />
               </a>
-              <div ref={setMusicSlot} className="ml-auto md:ml-0 size-9 shrink-0" />
+              <div className="ml-auto md:ml-0 size-9 shrink-0">
+                <MusicPlayer ready={ready} musicSrc={musicSrc} />
+              </div>
             </div>
 
             <button
@@ -275,7 +286,7 @@ export default function App() {
 
             <div
               id="portfolio-menu"
-              className={`${mobileOpen ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] flex-col gap-4 overflow-y-auto border-t border-slate-800 bg-slate-950/95 px-6 py-4 md:contents`}
+              className={`${mobileOpen ? "flex" : "hidden"} site-frame absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] flex-col gap-4 overflow-y-auto border-t border-slate-800 bg-slate-950/95 py-4 md:contents`}
             >
               <NavTabs items={navItems} onNavigate={() => setMobileOpen(false)} />
               <div className="flex justify-center border-t border-slate-800/80 pt-4 md:flex-1 md:justify-end md:border-0 md:pt-0">
@@ -286,14 +297,14 @@ export default function App() {
         </header>
 
         {/* Main */}
-        <main className="max-w-7xl mx-auto w-full px-6 lg:px-10 flex-1 flex flex-col">
+        <main className="site-frame flex-1 flex flex-col">
           {/* Hero */}
           <section
             id="home"
-            className="items-center grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 py-8"
+            className="items-center grid grid-cols-1 md:grid-cols-12 gap-y-8 md:gap-x-5 lg:gap-x-8 py-8"
           >
-            <div className="lg:col-span-7 flex flex-col justify-center">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.12] text-white tracking-tight">
+            <div className="md:col-span-7 flex flex-col justify-center">
+              <h1 className="text-4xl sm:text-5xl md:text-[4.4vw] xl:text-[min(4.75vw,5.5rem)] font-extrabold leading-[1.12] text-white tracking-tight">
                 Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-indigo-300">Riski Mardianto</span>,
                 <br className="hidden sm:inline" /> a Software Developer
               </h1>
@@ -350,14 +361,14 @@ export default function App() {
               </div>
             </div>
 
-            <div className="order-first lg:order-last lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="order-first md:order-last md:col-span-5 flex justify-center">
               <div className="relative">
                 <div className="absolute -inset-2 rounded-full bg-gradient-to-tr from-indigo-500 via-sky-500 to-indigo-400 opacity-40 blur-xl pointer-events-none" />
                 <img
                   src={profileImage}
                   fetchPriority="high"
                   alt="Profile photo of Riski Mardianto"
-                  className="relative w-56 sm:w-72 md:w-80 lg:w-96 aspect-square object-cover rounded-full border-4 border-slate-700/80 shadow-[0_0_50px_rgba(99,102,241,0.25)]"
+                  className="relative w-56 sm:w-72 md:w-[clamp(15rem,min(32vw,54dvh),34rem)] aspect-square object-cover rounded-full border-4 border-slate-700/80 shadow-[0_0_50px_rgba(99,102,241,0.25)]"
                 />
               </div>
             </div>
@@ -368,119 +379,106 @@ export default function App() {
             id="about"
             className="flex flex-col justify-center py-6 sm:py-8"
           >
-            <div className="bg-slate-900/95 border border-slate-800/80 rounded-2xl lg:rounded-3xl p-6 sm:p-9 lg:p-12 shadow-2xl w-full">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-                About <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-indigo-300">Me</span>
-              </h2>
-              <p className="mt-4 text-slate-300 text-base sm:text-lg lg:text-xl leading-relaxed max-w-5xl font-light">
-                I'm a developer focused on crafting intelligent and scalable web systems. My stack centers on{" "}
-                <span className="font-semibold text-indigo-400">Next.js</span>,{" "}
-                <span className="font-semibold text-cyan-400">LangChain</span>, and PostgreSQL. My work bridges{" "}
-                <span className="font-medium text-white">Full-Stack Development, AI Engineering, and Agentic Workflows</span>.
-              </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+              About <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-indigo-300">Me</span>
+            </h2>
+            <p className="mt-4 text-slate-300 text-base sm:text-lg lg:text-xl leading-relaxed max-w-[75ch] font-light">
+              I'm a developer focused on crafting intelligent and scalable web systems. My stack centers on{" "}
+              <span className="font-semibold text-indigo-400">Next.js</span>,{" "}
+              <span className="font-semibold text-cyan-400">LangChain</span>, and PostgreSQL. My work bridges{" "}
+              <span className="font-medium text-white">Full-Stack Development, AI Engineering, and Agentic Workflows</span>.
+            </p>
 
-              <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 items-stretch">
-                {/* Experience */}
-                <AboutCard
-                  icon={<FaLaptopCode className="w-5 h-5" />}
-                  iconColor="#6366f1"
-                  title="Experience"
-                  description="2+ years of professional experience building intelligent and scalable web systems."
-                  badgeText="Timeline"
-                  onClick={() => setAboutModalType("experience")}
-                />
+            <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 items-stretch">
+              {/* Experience */}
+              <AboutCard
+                icon={<FaLaptopCode className="w-5 h-5" />}
+                iconColor="#6366f1"
+                title="Experience"
+                description="2+ years of professional experience building intelligent and scalable web systems."
+                badgeText="Timeline"
+                onClick={() => setAboutModalType("experience")}
+              />
 
-                {/* Specialties */}
-                <AboutCard
-                  icon={<FaBrain className="w-5 h-5" />}
-                  iconColor="#a855f7"
-                  title="Specialties"
-                  description="AI Engineering · Full-Stack Development · Agentic Workflows"
-                  badgeText="Skills"
-                  onClick={() => setAboutModalType("specialties")}
-                />
+              {/* Specialties */}
+              <AboutCard
+                icon={<FaBrain className="w-5 h-5" />}
+                iconColor="#a855f7"
+                title="Specialties"
+                description="AI Engineering · Full-Stack Development · Agentic Workflows"
+                badgeText="Skills"
+                onClick={() => setAboutModalType("specialties")}
+              />
 
-                {/* Education */}
-                <AboutCard
-                  icon={<FaUserGraduate className="w-5 h-5" />}
-                  iconColor="#10b981"
-                  title="Education"
-                  description="Bachelor's Degree in Computer Engineering"
-                  badgeText="Degree"
-                  onClick={() => setAboutModalType("education")}
+              {/* Education */}
+              <AboutCard
+                icon={<FaUserGraduate className="w-5 h-5" />}
+                iconColor="#10b981"
+                title="Education"
+                description="Bachelor's Degree in Computer Engineering"
+                badgeText="Degree"
+                onClick={() => setAboutModalType("education")}
+              />
+            </div>
+
+            {/* Tech Stack */}
+            <div className="mt-7 sm:mt-9 pt-5 sm:pt-6 border-t border-slate-800/80">
+              <div className="mb-3">
+                <TypewriterText
+                  phrases={[
+                    "Innovation.",
+                    "Creativity.",
+                    "Curiosity.",
+                    "Technology.",
+                    "Precision.",
+                    "Purpose."
+                  ]}
+                  prefix={"Built with "}
+                  typingSpeed={85}
+                  deletingSpeed={35}
+                  pause={1600}
+                  loop={true}
+                  cursorColor={"#cdb5eb"}
+                  style={{
+                    fontSize: "clamp(15px, 5.25vw, 24px)",
+                    letterSpacing: "-.03em",
+                    fontWeight: 600
+                  }}
                 />
               </div>
 
-              {/* Tech Stack */}
-              <div className="mt-7 sm:mt-9 pt-5 sm:pt-6 border-t border-slate-800/80">
-                <div className="mb-3">
-                  <TypewriterText
-                    phrases={[
-                      "Innovation.",
-                      "Creativity.",
-                      "Curiosity.",
-                      "Technology.",
-                      "Precision.",
-                      "Purpose."
-                    ]}
-                    prefix={"Built with "}
-                    typingSpeed={85}
-                    deletingSpeed={35}
-                    pause={1600}
-                    loop={true}
-                    cursorColor={"#cdb5eb"}
-                    style={{
-                      fontSize: "clamp(15px, 5.25vw, 24px)",
-                      letterSpacing: "-.03em",
-                      fontWeight: 600
-                    }}
-                  />
-                </div>
-
-                <TechStack />
-              </div>
+              <TechStack />
             </div>
           </section>
 
           {/* Projects */}
           <section
             id="projects"
-            className="flex flex-col justify-center py-6 sm:py-8 font-['Plus_Jakarta_Sans',sans-serif]"
+            className="flex flex-col justify-center py-6 sm:py-8 md:pb-24 font-['Plus_Jakarta_Sans',sans-serif]"
           >
-            <div className="bg-slate-900/95 border border-slate-800/80 rounded-2xl lg:rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl w-full">
-              <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-3">
-                <div>
-                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-                    Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-indigo-300">Projects</span>
-                  </h2>
-                  <p className="mt-3 text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-3xl font-light">
-                    Explore my work in AI, e-commerce, business software, and simulation games.
-                  </p>
-                </div>
-              </div>
+            <header className="mb-6 sm:mb-8">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+                Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-indigo-300">Projects</span>
+              </h2>
+              <p className="mt-3 text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-3xl font-light">
+                Explore my work in AI, e-commerce, business software, and simulation games.
+              </p>
+            </header>
 
-              <ExpandingPanels items={projectsData} height="clamp(340px, 100dvh - 380px, 500px)" expandRatio={6.4} />
-            </div>
+            <ExpandingPanels items={projectsData} height="clamp(320px, 100dvh - 340px, min(56vw, 780px))" expandRatio={6.4} />
           </section>
 
           <Certifications />
 
           {/* Contact */}
-          <Contact ready={ready} musicSrc={musicSrc} musicSlot={musicSlot} />
+          <Contact />
         </main>
 
         {ready && <SwarmCursor />}
 
-        {/* Floating Back to Top Button (Bottom-Right) */}
-        <BackToTop />
-
-        {/* Floating AI Assistant Button (Bottom-Left) */}
-        <AIAssistantButton />
-
-        {/* About Details Pop-up Modal */}
-        {aboutModalType && (
+        {ActiveDialog && (
           <Suspense fallback={null}>
-            <AboutModal type={aboutModalType} onSelect={setAboutModalType} onClose={() => setAboutModalType(null)} />
+            <ActiveDialog onClose={() => setAboutModalType(null)} />
           </Suspense>
         )}
       </div>

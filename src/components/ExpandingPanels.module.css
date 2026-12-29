@@ -335,6 +335,7 @@
 }
 
 .description {
+  max-width: 84ch;
   font-family: var(--font-body);
   font-size: 12.5px;
   line-height: 1.45;
@@ -383,11 +384,44 @@
 }
 
 .screenshotImg[data-fit="contain"] {
+  flex: none;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
   object-position: center;
+}
+
+/* Match the margins to each poster when the panel and image ratios differ. */
+.screenshotFrame[data-backdrop="steel"] {
   background:
-    radial-gradient(#94e6ec20 1px, transparent 1px) 0 0 / 14px 14px,
-    linear-gradient(115deg, #04353c, #06132a 45%, #201845);
+    radial-gradient(ellipse 50% 58% at 84% 0%, #366cb1, transparent),
+    radial-gradient(ellipse 33% 55% at 86% 65%, #543722, transparent),
+    linear-gradient(90deg, #01153b 40%, #111c32 80%);
+}
+
+@media (min-width: 768px) {
+  .screenshotFrame[data-backdrop="steel"] .screenshotImg {
+    mask-image:
+      linear-gradient(90deg, black 91%, transparent),
+      linear-gradient(transparent, black 6%, black 95%, transparent);
+    mask-composite: intersect;
+  }
+}
+
+.screenshotFrame[data-backdrop="night"] {
+  background:
+    radial-gradient(ellipse 35% 44% at 12% 9%, #005469, transparent),
+    radial-gradient(ellipse 32% 34% at 88% 83%, #290e71, transparent),
+    linear-gradient(100deg, #012344, #00153d 33%, #080d3f 80%);
+}
+
+.screenshotFrame[data-backdrop="night"] .screenshotImg {
+  mask-image:
+    linear-gradient(90deg, transparent, black 2%, black 98%, transparent),
+    linear-gradient(transparent, black 4%, black 98%, transparent);
+  mask-composite: intersect;
 }
 
 .panel:hover .screenshotImg:not([data-fit="contain"]) {
@@ -578,7 +612,6 @@
   .screenshotContainer:has(.screenshotImg[data-fit="contain"]) {
     min-height: 0;
     margin-top: 0;
-    aspect-ratio: 5 / 3;
   }
 
   .screenshotFrame {

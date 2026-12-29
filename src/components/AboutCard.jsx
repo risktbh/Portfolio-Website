@@ -1,34 +1,22 @@
-import React from 'react';
 import styled from 'styled-components';
 
 const AboutCard = ({ icon, iconColor, title, description, onClick, badgeText = "Details" }) => {
   return (
-    <StyledWrapper onClick={onClick}>
-      <div
-        className="card"
-        role="button"
-        tabIndex={0}
-        aria-haspopup="dialog"
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            if (onClick) onClick();
-          }
-        }}
-      >
-        <div className="content">
-          <div className="top-row">
+    <StyledWrapper>
+      <button className="card" type="button" aria-haspopup="dialog" onClick={onClick}>
+        <span className="content">
+          <span className="top-row">
             {icon && (
-              <div className="icon" style={{ color: iconColor }} aria-hidden="true">
+              <span className="icon" style={{ color: iconColor }} aria-hidden="true">
                 {icon}
-              </div>
+              </span>
             )}
             <span className="badge">{badgeText}</span>
-          </div>
-          <p className="heading">{title}</p>
-          <p className="para">{description}</p>
-        </div>
-      </div>
+          </span>
+          <span className="heading">{title}</span>
+          <span className="para">{description}</span>
+        </span>
+      </button>
     </StyledWrapper>
   );
 };
@@ -40,6 +28,7 @@ const StyledWrapper = styled.div`
 
   .card {
     position: relative;
+    text-align: left;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -51,7 +40,7 @@ const StyledWrapper = styled.div`
     overflow: hidden;
     line-height: 1.5;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(3, 7, 18, 0.45);
+    background: rgba(15, 23, 42, 0.88);
     color: #ffffff;
     margin: 0 auto;
     cursor: pointer;
