@@ -6,7 +6,7 @@ const defaultResponses = {
   greeting:
     "Hello! I'm Ciel, Riski's portfolio AI companion. Ask me anything about Riski's projects, technical skills, or background!",
   projects:
-    "Riski’s featured projects include\n• BelanjaTech — secure e-commerce with ML-DSA signatures and a blockchain audit trail.\n• KP-OWL (PT. Krakatau Posco) — an enterprise learning management system.\n• ElevateHR — an AI assistant for HR teams.\n• Dokar Platform — HR and employee finance software.\n• PO Pending — a procurement simulator where players compare supplier quotes and manage purchase requests.\nSee Featured Projects for previews.",
+    "Riski’s featured projects include\n• PO Pending — a procurement simulator where players compare supplier quotes and manage purchase requests.\n• BelanjaTech — secure e-commerce with ML-DSA signatures and a blockchain audit trail.\n• KP-OWL (PT. Krakatau Posco) — an enterprise learning management system.\n• ElevateHR — an AI assistant for HR teams.\n• Dokar Platform — HR and employee finance software.\nSee Featured Projects for previews.",
   skills:
     "Riski's core expertise bridges AI Engineering and Full-Stack Development:\n• Languages & Frameworks: Next.js, React, TypeScript, Golang, Python, Java\n• AI & Agents: LangChain, pgvector, RAG, IBM Granite NLP\n• Backend & Database: PostgreSQL, Prisma ORM, REST APIs\n• Automation & Security: n8n, Docker, Cisco CCNA, CCEP Cybersecurity",
   contact:

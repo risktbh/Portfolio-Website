@@ -24,25 +24,25 @@ This portfolio presents software projects, professional experience, education, a
 
 ## Featured Projects
 
-1. **BelanjaTech**
+1. **PO Pending — Procurement Simulator**
+   - Built with React, TypeScript, Phaser, Go, and PostgreSQL.
+   - Players manage purchase requests, compare supplier quotes, and build a career in a pixel art office.
+
+2. **BelanjaTech**
    - *Stack*: Next.js, PostgreSQL, Prisma ORM, Blockchain, ML-DSA Cryptography
    - *Description*: E-commerce platform integrating post-quantum ML-DSA digital signatures and a decentralized blockchain audit trail to guarantee non-repudiation and tamper-proof logistics tracking.
 
-2. **KP-OWL (PT. Krakatau Posco)**
+3. **KP-OWL (PT. Krakatau Posco)**
    - *Stack*: PHP, Blade, MySQL, Enterprise Architecture
    - *Description*: Corporate Learning Management System (LMS) deployed to manage employee training workflows, track onboarding metrics, and visualize completion analytics.
 
-3. **ElevateHR**
+4. **ElevateHR**
    - *Stack*: Next.js, TypeScript, PostgreSQL, Prisma ORM
    - *Description*: Enterprise-grade Human Resource and payroll management system engineered to process sensitive personnel data, attendance tracking, and internal payroll disbursements.
 
-4. **Dokar Platform**
+5. **Dokar Platform**
    - *Stack*: Flutter, Dart, REST API, MySQL
    - *Description*: Full-stack mobile and web platform developed for administrative personnel records, document management, and public service reporting.
-
-5. **PO Pending — Procurement Simulator**
-   - Built with React, TypeScript, Phaser, Go, and PostgreSQL.
-   - Players manage purchase requests, compare supplier quotes, and build a career in a pixel art office.
 
 ---
 

@@ -81,6 +81,20 @@ const techStack = [
 
 const projectsData = [
   {
+    id: 5,
+    title: "PO Pending",
+    subtitle: "Procurement Simulator",
+    techStack: ["React", "TypeScript", "Phaser", "Go", "PostgreSQL"],
+    description:
+      "Manage purchase requests, compare supplier quotes, and build a career in a pixel art office.",
+    background:
+      "linear-gradient(135deg, #115e59 0%, #102743 55%, #312e81 100%)",
+    accentColor: "#5eead4",
+    icon: <FaGamepad className="w-full h-full text-teal-400" aria-hidden="true" />,
+    image: poPendingImg,
+    imageFit: "contain",
+  },
+  {
     id: 1,
     title: "BelanjaTech",
     subtitle: "E-Commerce Platform with Blockchain Security",
@@ -136,20 +150,6 @@ const projectsData = [
     accentColor: "#0ea5e9",
     icon: <FaMobileAlt className="w-full h-full text-sky-400" aria-hidden="true" />,
     image: dokarImg,
-  },
-  {
-    id: 5,
-    title: "PO Pending",
-    subtitle: "Procurement Simulator",
-    techStack: ["React", "TypeScript", "Phaser", "Go", "PostgreSQL"],
-    description:
-      "Manage purchase requests, compare supplier quotes, and build a career in a pixel art office.",
-    background:
-      "linear-gradient(135deg, #115e59 0%, #102743 55%, #312e81 100%)",
-    accentColor: "#5eead4",
-    icon: <FaGamepad className="w-full h-full text-teal-400" aria-hidden="true" />,
-    image: poPendingImg,
-    imageFit: "contain",
   },
 ];
 
