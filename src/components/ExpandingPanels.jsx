@@ -166,6 +166,7 @@ export default function ExpandingPanels({
                       src={item.image}
                       alt={`${item.title} widescreen preview`}
                       className={styles.screenshotImg}
+                      data-fit={item.imageFit}
                       decoding="async"
                     />
                   </div>

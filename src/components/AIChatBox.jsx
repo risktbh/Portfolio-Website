@@ -6,7 +6,7 @@ const defaultResponses = {
   greeting:
     "Hello! I'm Ciel, Riski's portfolio AI companion. Ask me anything about Riski's projects, technical skills, or background!",
   projects:
-    "Riski has built 4 key featured projects:\n• BelanjaTech: E-commerce with Post-Quantum ML-DSA Blockchain security.\n• KP-OWL (PT. Krakatau Posco): Enterprise Learning Management System.\n• ElevateHR: Full-Stack HR & Payroll platform.\n• Dokar Platform: Administrative personnel records platform.\nCheck the Featured Projects section for live panorama previews!",
+    "Riski’s featured projects include\n• BelanjaTech — secure e-commerce with ML-DSA signatures and a blockchain audit trail.\n• KP-OWL (PT. Krakatau Posco) — an enterprise learning management system.\n• ElevateHR — an AI assistant for HR teams.\n• Dokar Platform — HR and employee finance software.\n• PO Pending — a procurement simulator where players compare supplier quotes and manage purchase requests.\nSee Featured Projects for previews.",
   skills:
     "Riski's core expertise bridges AI Engineering and Full-Stack Development:\n• Languages & Frameworks: Next.js, React, TypeScript, Golang, Python, Java\n• AI & Agents: LangChain, pgvector, RAG, IBM Granite NLP\n• Backend & Database: PostgreSQL, Prisma ORM, REST APIs\n• Automation & Security: n8n, Docker, Cisco CCNA, CCEP Cybersecurity",
   contact:
@@ -24,7 +24,7 @@ const defaultResponses = {
 const getAIResponse = (query) => {
   const q = query.toLowerCase();
 
-  if (q.includes('project') || q.includes('portofolio') || q.includes('karya') || q.includes('belanja') || q.includes('posco') || q.includes('elevate') || q.includes('dokar')) {
+  if (q.includes('project') || q.includes('proyek') || q.includes('portofolio') || q.includes('karya') || q.includes('belanja') || q.includes('posco') || q.includes('elevate') || q.includes('dokar') || /po\s*pending|procurement/.test(q)) {
     return defaultResponses.projects;
   }
   if (q.includes('skill') || q.includes('stack') || q.includes('teknologi') || q.includes('bahasa') || q.includes('langchain') || q.includes('next') || q.includes('python')) {

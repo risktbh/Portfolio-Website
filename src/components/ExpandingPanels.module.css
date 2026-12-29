@@ -382,7 +382,15 @@
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.panel:hover .screenshotImg {
+.screenshotImg[data-fit="contain"] {
+  object-fit: contain;
+  object-position: center;
+  background:
+    radial-gradient(#94e6ec20 1px, transparent 1px) 0 0 / 14px 14px,
+    linear-gradient(115deg, #04353c, #06132a 45%, #201845);
+}
+
+.panel:hover .screenshotImg:not([data-fit="contain"]) {
   transform: scale(1.015);
 }
 
@@ -436,6 +444,11 @@
   font-size: 12px;
   color: #94a3b8;
   letter-spacing: 0.01em;
+}
+
+@media (min-width: 768px) and (max-width: 900px) {
+  .expandedContent { padding-inline: 14px; }
+  .techBadge { padding-inline: 5px; }
 }
 
 /* Mobile & Tablet Reflow (R-03, Layoutmobile) */
@@ -560,6 +573,12 @@
     aspect-ratio: 16 / 9;
     min-height: 180px;
     margin-top: 10px;
+  }
+
+  .screenshotContainer:has(.screenshotImg[data-fit="contain"]) {
+    min-height: 0;
+    margin-top: 0;
+    aspect-ratio: 5 / 3;
   }
 
   .screenshotFrame {

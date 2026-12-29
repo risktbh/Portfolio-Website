@@ -35,7 +35,7 @@ export default function AboutModal({ type, onSelect, onClose }) {
     if (next === undefined) return;
     event.preventDefault();
     onSelect(sections[next].id);
-    tabList.current.children[next].focus();
+    tabList.current.children[next].focus({ preventScroll: true });
   }
 
   return (
@@ -116,7 +116,7 @@ const experience = [
     period: "2026 – Present",
     type: "Internship",
     work: [
-      "Implemented and maintained the company’s learning management system and training modules.",
+      "Set up and maintained the company’s LMS and its online training modules.",
       "Monitored performance, resolved technical issues and improved the onboarding interface.",
       "Built dashboards to track training completion, engagement and program effectiveness.",
     ],
@@ -169,7 +169,7 @@ const specialties = [
     ],
   },
   {
-    title: "Full-Stack Architecture",
+    title: "Modern Full-Stack Architecture",
     icon: <FiCode />,
     color: styles.blue,
     topics: [
@@ -223,10 +223,16 @@ function Education() {
         <div className={styles.gpa}><FiAward aria-hidden="true" />GPA 3.74 / 4.00</div>
         <h3>Bachelor’s Degree in Computer Engineering</h3>
         <p>University of Amikom Yogyakarta</p>
-        <a className={styles.thesis} href="https://eprints.amikom.ac.id/id/eprint/31847/" target="_blank" rel="noopener noreferrer">
+        <a
+          className={styles.thesis}
+          href="https://eprints.amikom.ac.id/id/eprint/31847/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View undergraduate thesis on Amikom ePrints in a new tab"
+        >
           <span>Undergraduate thesis <FiArrowUpRight aria-hidden="true" /></span>
           <strong>Implementation of Blockchain as a Shipping Status Audit Trail on the BelanjaTech E-Commerce Website</strong>
-          <p>I used Next.js, PostgreSQL and post-quantum ML-DSA signatures to build a blockchain audit trail that makes changes to shipping records detectable.</p>
+          <p>I built a store with Next.js and PostgreSQL, using a blockchain audit trail and post-quantum ML-DSA signatures to verify shipping updates and detect tampering.</p>
         </a>
       </div>
       <section className={styles.mint}>

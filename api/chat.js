@@ -37,6 +37,7 @@ DATA LENGKAP RISKI MARDIANTO:
    - KP-OWL PT Krakatau Posco: Enterprise Learning Management System yang digunakan untuk pelatihan ribuan karyawan korporat.
    - ElevateHR: Agentic HR People Assistant berbasis AI cerdas untuk memproses pertanyaan seputar data karyawan dan otomatisasi alur kerja HR (Next.js, LangChain, pgvector, n8n).
    - Dokar Platform: Platform HR & Employee Finance komprehensif untuk pemrosesan data sensitif personel dan payroll (React, Next.js, TypeScript, Java, REST APIs).
+   - PO Pending adalah gim simulasi pengadaan dengan tampilan pixel art. Pemain mengelola permintaan pembelian, membandingkan penawaran pemasok, dan mengembangkan karier. Teknologi yang digunakan meliputi React, TypeScript, Phaser, Go, dan PostgreSQL.
 
 5. KEAHLIAN TEKNIS (TECHNICAL SKILLS):
    - AI & Agentic: LangChain Framework, Autonomous Agents, RAG & pgvector, IBM Granite NLP, Data Classification & Summarization.

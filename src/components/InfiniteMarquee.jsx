@@ -21,7 +21,7 @@ const InfiniteMarquee = ({
       $pauseOnHover={pauseOnHover}
       $fade={fade}
       className={className}
-      aria-label="Technologies carousel"
+      aria-label="Skills and technologies carousel"
     >
       <div className="marquee-track">
         <div

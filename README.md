@@ -40,6 +40,10 @@ This portfolio presents software projects, professional experience, education, a
    - *Stack*: Flutter, Dart, REST API, MySQL
    - *Description*: Full-stack mobile and web platform developed for administrative personnel records, document management, and public service reporting.
 
+5. **PO Pending — Procurement Simulator**
+   - Built with React, TypeScript, Phaser, Go, and PostgreSQL.
+   - Players manage purchase requests, compare supplier quotes, and build a career in a pixel art office.
+
 ---
 
 ## Tech Stack
@@ -75,6 +79,7 @@ Portfolio-Website/
 │   │   ├── Dokar/             # Dokar platform screenshots
 │   │   ├── belanjatech.png    # BelanjaTech panorama screenshot
 │   │   ├── elevatehr.png      # ElevateHR panorama screenshot
+│   │   ├── popending.png      # PO Pending procurement simulator poster
 │   │   ├── profile.jpg        # Profile photo
 │   │   ├── wisuda.jpg         # Academic modal portrait
 │   │   └── music.mp3          # Background soundtrack

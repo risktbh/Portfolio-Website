@@ -4,9 +4,11 @@ import {
   SiGmail, SiNextdotjs, SiTypescript, SiGo, SiPython, SiFlutter,
   SiLangchain, SiPostgresql, SiN8N, SiReact, SiTailwindcss, SiPrisma,
   SiSupabase, SiLaravel, SiPostman, SiDocker, SiGithub, SiVercel,
+  SiSap, SiGoogleappsscript, SiGooglesheets,
 } from "react-icons/si";
 import {
   FaJava, FaLinkedin, FaGithub, FaWhatsapp,
+  FaClipboardCheck, FaPiggyBank,
   FaUserGraduate,
   FaLaptopCode,
   FaBrain,
@@ -15,6 +17,7 @@ import {
   FaShieldAlt,
   FaGraduationCap,
   FaMobileAlt,
+  FaGamepad,
 } from "react-icons/fa";
 import Button from "./components/Button";
 import ResumeButton from "./components/ResumeButton";
@@ -36,6 +39,7 @@ import ExpandingPanels from "./components/ExpandingPanels";
 import dokarImg from "./assets/Dokar/1.jpg";
 import elevateHrImg from "./assets/elevatehr.png";
 import belanjaTechImg from "./assets/belanjatech.png";
+import poPendingImg from "./assets/popending.png";
 
 const AboutModal = lazy(() => import("./components/AboutModal"));
 
@@ -56,6 +60,13 @@ const techStack = [
   { name: "Flutter", icon: SiFlutter, color: "#02569B" },
   { name: "LangChain", icon: SiLangchain, color: "white" },
   { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
+  { name: "SAP ERP", icon: SiSap, color: "#38BDF8" },
+  { name: "Vendor Evaluation", icon: FaClipboardCheck, color: "#C4B5FD" },
+  { name: "Cost Reduction", icon: FaPiggyBank, color: "#FBBF24" },
+  { name: "Risk & Compliance", icon: FaShieldAlt, color: "#34D399" },
+  { name: "AppSheet", icon: FaLayerGroup, color: "#60A5FA" },
+  { name: "Apps Script", icon: SiGoogleappsscript, color: "#FB923C" },
+  { name: "Excel / Google Sheets", icon: SiGooglesheets, color: "#22C55E" },
   { name: "n8n Automation", icon: SiN8N, color: "#FF6D5A" },
   { name: "React", icon: SiReact, color: "#61DAFB" },
   { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
@@ -126,6 +137,20 @@ const projectsData = [
     icon: <FaMobileAlt className="w-full h-full text-sky-400" aria-hidden="true" />,
     image: dokarImg,
   },
+  {
+    id: 5,
+    title: "PO Pending",
+    subtitle: "Procurement Simulator",
+    techStack: ["React", "TypeScript", "Phaser", "Go", "PostgreSQL"],
+    description:
+      "Manage purchase requests, compare supplier quotes, and build a career in a pixel art office.",
+    background:
+      "linear-gradient(135deg, #115e59 0%, #102743 55%, #312e81 100%)",
+    accentColor: "#5eead4",
+    icon: <FaGamepad className="w-full h-full text-teal-400" aria-hidden="true" />,
+    image: poPendingImg,
+    imageFit: "contain",
+  },
 ];
 
 function TechStack() {
@@ -143,7 +168,7 @@ function TechStack() {
             </span>
           </div>
         ))}
-        duration={25}
+        duration={36}
         gap={14}
       />
     </div>
@@ -429,12 +454,12 @@ export default function App() {
                     Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-indigo-300">Projects</span>
                   </h2>
                   <p className="mt-3 text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-3xl font-light">
-                    A showcase of intelligent AI agents, enterprise-grade architectures, and secure cryptographic platforms engineered for production impact.
+                    Explore my work in AI, e-commerce, business software, and simulation games.
                   </p>
                 </div>
               </div>
 
-              <ExpandingPanels items={projectsData} height="clamp(340px, 100dvh - 380px, 500px)" expandRatio={4.8} />
+              <ExpandingPanels items={projectsData} height="clamp(340px, 100dvh - 380px, 500px)" expandRatio={6.4} />
             </div>
           </section>
 
