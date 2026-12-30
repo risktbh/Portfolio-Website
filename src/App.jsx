@@ -32,7 +32,6 @@ import usePortfolioAssets from "./hooks/usePortfolioAssets";
 import useSectionScroll from "./hooks/useSectionScroll";
 import Certifications from "./components/Certifications";
 import NavTabs from "./components/NavTabs";
-import ScanText from "./components/ScanText";
 import AboutCard from "./components/AboutCard";
 import ExpandingPanels from "./components/ExpandingPanels";
 import dokarImg from "./assets/Dokar/1.jpg";
@@ -238,32 +237,29 @@ export default function App() {
       <div className="relative z-10 flex flex-col min-h-screen">
         {/* Header */}
         <header className="site-header sticky top-0 z-30 bg-slate-950/95 border-b border-slate-800/80">
-          <div className="site-frame py-3.5 flex items-center justify-between gap-x-2 lg:gap-x-4 relative">
-            {/* Left: Tulisan Portfolio di pojok kiri */}
-            <div className="flex-1 flex items-center gap-3 md:gap-2 lg:gap-4">
-              <a
-                href="#home"
-                className="inline-flex items-center text-2xl md:text-xl lg:text-[26px] font-extrabold transition tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-md"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setMobileOpen(false);
-                  window.scrollTo({ top: 0 });
-                }}
-                aria-label="Portfolio Home"
-              >
-                <ScanText
-                  text={"Portfolio"}
-                  color={"#818cf8"}
-                  dimColor={"#94a3b8"}
-                  duration={4}
-                  beamWidth={28}
-                  paused={false}
-                />
-              </a>
-              <div className="ml-auto md:ml-0 size-9 shrink-0">
-                <MusicPlayer ready={ready} musicSrc={musicSrc} />
-              </div>
-            </div>
+          <div className="site-frame relative flex items-center gap-x-2 py-3.5 md:grid md:grid-cols-[1fr_auto_1fr] lg:gap-x-4">
+            <a
+              href="#home"
+              className="relative mr-auto inline-flex rounded-md pr-[0.82em] text-[23px] font-bold leading-[1.1] tracking-[-0.05em] text-[#f5f7ff] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 md:text-[19px] lg:text-[26px]"
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileOpen(false);
+                window.scrollTo({ top: 0 });
+              }}
+              aria-label="Portfolio Home"
+            >
+              <span className="pb-0.5 italic">Portfolio</span>
+              <svg aria-hidden="true" viewBox="0 0 100 39" className="pointer-events-none absolute right-0 top-[-0.22em] w-[3.95em]">
+                <defs>
+                  <linearGradient id="portfolio-trail">
+                    <stop stopColor="#818cf8" stopOpacity="0" />
+                    <stop offset="1" stopColor="#77dfff" />
+                  </linearGradient>
+                </defs>
+                <path d="M3 36Q53 36 82 21Q87 19 89 17Q85 23 78 26Q55 37 3 36" fill="url(#portfolio-trail)" />
+                <path d="M91 1Q92 8 99 9Q92 10 91 17Q90 10 83 9Q90 8 91 1" fill="#8ae2ff" />
+              </svg>
+            </a>
 
             <button
               ref={menuButtonRef}
@@ -289,9 +285,12 @@ export default function App() {
               className={`${mobileOpen ? "flex" : "hidden"} site-frame absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] flex-col gap-4 overflow-y-auto border-t border-slate-800 bg-slate-950/95 py-4 md:contents`}
             >
               <NavTabs items={navItems} onNavigate={() => setMobileOpen(false)} />
-              <div className="flex justify-center border-t border-slate-800/80 pt-4 md:flex-1 md:justify-end md:border-0 md:pt-0">
+              <div className="flex justify-center border-t border-slate-800/80 pt-4 md:col-start-3 md:row-start-1 md:mr-12 md:justify-self-end md:border-0 md:pt-0">
                 <ResumeButton onClick={() => setMobileOpen(false)} />
               </div>
+            </div>
+            <div className="size-9 shrink-0 md:col-start-3 md:row-start-1 md:justify-self-end">
+              <MusicPlayer ready={ready} musicSrc={musicSrc} />
             </div>
           </div>
         </header>
@@ -301,14 +300,14 @@ export default function App() {
           {/* Hero */}
           <section
             id="home"
-            className="items-center grid grid-cols-1 md:grid-cols-12 gap-y-8 md:gap-x-5 lg:gap-x-8 py-8"
+            className="flex flex-col-reverse items-center justify-center gap-6 py-8 md:flex-row md:gap-[min(6vw,7rem)]"
           >
-            <div className="md:col-span-7 flex flex-col justify-center">
+            <div className="w-full min-w-0 md:w-auto">
               <h1 className="text-4xl sm:text-5xl md:text-[4.4vw] xl:text-[min(4.75vw,5.5rem)] font-extrabold leading-[1.12] text-white tracking-tight">
                 Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-indigo-300">Riski Mardianto</span>,
                 <br className="hidden sm:inline" /> a Software Developer
               </h1>
-              <p className="mt-6 text-slate-300 text-lg sm:text-xl lg:text-2xl leading-relaxed max-w-2xl font-light">
+              <p className="mt-6 text-slate-300 text-lg sm:text-xl lg:text-2xl leading-relaxed max-w-2xl md:max-xl:max-w-[50vw] font-light">
                 I build intelligent, end-to-end web applications and automate complex workflows using modern AI technologies.
               </p>
 
@@ -361,16 +360,14 @@ export default function App() {
               </div>
             </div>
 
-            <div className="order-first md:order-last md:col-span-5 flex justify-center">
-              <div className="relative">
-                <div className="absolute -inset-2 rounded-full bg-gradient-to-tr from-indigo-500 via-sky-500 to-indigo-400 opacity-40 blur-xl pointer-events-none" />
-                <img
-                  src={profileImage}
-                  fetchPriority="high"
-                  alt="Profile photo of Riski Mardianto"
-                  className="relative w-56 sm:w-72 md:w-[clamp(15rem,min(32vw,54dvh),34rem)] aspect-square object-cover rounded-full border-4 border-slate-700/80 shadow-[0_0_50px_rgba(99,102,241,0.25)]"
-                />
-              </div>
+            <div className="relative shrink-0">
+              <div className="absolute -inset-2 rounded-full bg-gradient-to-tr from-indigo-500 via-sky-500 to-indigo-400 opacity-40 blur-xl pointer-events-none" />
+              <img
+                src={profileImage}
+                fetchPriority="high"
+                alt="Profile photo of Riski Mardianto"
+                className="relative w-56 sm:w-72 md:w-[clamp(15rem,min(32vw,54dvh),34rem)] aspect-square object-cover rounded-full border-4 border-slate-700/80 shadow-[0_0_50px_rgba(99,102,241,0.25)]"
+              />
             </div>
           </section>
 
