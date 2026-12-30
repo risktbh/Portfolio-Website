@@ -56,7 +56,15 @@ const StyledWrapper = styled.div`
     font-weight: bold;
     color: var(--line_color);
     letter-spacing: 2px;
-    transition: all 0.3s ease;
+    transition: letter-spacing 0.3s ease, color 0.3s ease;
+  }
+  @media (width < 768px) {
+    .button {
+      width: 210px;
+      height: 50px;
+      letter-spacing: 1px;
+      color: #a6b2ff;
+    }
   }
   .button__text {
     display: flex;

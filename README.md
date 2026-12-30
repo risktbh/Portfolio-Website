@@ -13,7 +13,7 @@ This portfolio presents software projects, professional experience, education, a
 ## Key Features
 
 - **Asset loading** tracks image decoding, web fonts, the music download and interactive modules. A failed asset does not block the page. After 12 seconds, visitors can choose to enter while remaining requests finish.
-- **Interactive Expanding Project Panels**: Interactive accordion-style showcase displaying featured projects with widescreen panorama previews, tech stack badges, and unified layout frames.
+- **Featured Projects** pairs a large poster with a project summary and technology list. Choose a thumbnail, swipe the poster or use the desktop arrow buttons. With the gallery focused, use the left and right arrow keys to switch projects. Select the poster to open the full details.
 - **About Me** opens three independent dialogs. Experience shows a career timeline, Specialties groups skills by topic, and Education pairs a graduation photo with degree details, coursework and a thesis link.
 - **Background music** starts when the loader closes if the browser permits playback. Otherwise, the player retries on the first click, tap or keypress. Use the speaker button in the header to play or pause.
 - **Contact** provides direct email and profile links and local times across Indonesia. The map marks [Purworejo Regency](https://id.wikipedia.org/wiki/Kabupaten_Purworejo) in Central Java using simplified [Natural Earth outlines](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/) stored locally.
@@ -62,7 +62,7 @@ This portfolio presents software projects, professional experience, education, a
 
 ## Certifications
 
-Add entries to `src/data/certifications.js` in display order. Give each entry a unique `id`, a `title`, a `category`, a short `description` and an array of `skills`. The section derives its filters and page count from the list, with four entries per page.
+Add entries to `src/data/certifications.js` in display order. Give each entry a unique `id`, a `title`, a `category`, a short `description` and an array of `skills`. The section derives its category counts and pages from the list, with six entries per page. Choose a row to preview the certificate on desktop or open its details on mobile.
 
 Optional fields include `issuer`, `issued`, `expires`, `credentialId` and an HTTPS `verifyUrl` from the issuer. Enter dates as you want them displayed. Use only information intended for public display.
 
@@ -79,7 +79,7 @@ Portfolio-Website/
 │   ├── assets/                # Optimized project screenshots, logos, audio, portraits
 │   │   ├── Dokar/             # Dokar platform screenshots
 │   │   ├── belanjatech.png    # BelanjaTech panorama screenshot
-│   │   ├── elevatehr.png      # ElevateHR panorama screenshot
+│   │   ├── elevatehr-cover.webp # ElevateHR assistant answering a leave balance question
 │   │   ├── kpowl-cover.webp   # OWL Learning Hub cover for PT Krakatau Posco
 │   │   ├── popending.webp     # PO Pending pixel art poster
 │   │   ├── profile.jpg        # Profile photo
@@ -97,7 +97,7 @@ Portfolio-Website/
 │   │   ├── Certifications.jsx # Filtered list, selected credential and preview dialog
 │   │   ├── Contact.jsx        # Contact links, email and work preferences
 │   │   ├── LocationDisplay.jsx # Indonesia map, Purworejo marker and local clocks
-│   │   ├── ExpandingPanels.jsx# Featured projects accordion panels
+│   │   ├── FeaturedProjects.jsx # Responsive project gallery and detail dialog
 │   │   ├── InfiniteMarquee.jsx# Tech stack ticker component
 │   │   ├── Loader.jsx         # Astronaut entrance loader animation
 │   │   ├── MusicPlayer.jsx    # Background audio and header control

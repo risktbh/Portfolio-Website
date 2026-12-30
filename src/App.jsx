@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState, useEffect, useLayoutEffect, useRef } from "react";
 import profileImage from "./assets/profile.jpg";
+import { LuBrainCircuit, LuGamepad2, LuGraduationCap, LuShoppingBag, LuSmartphone } from "react-icons/lu";
 import {
   SiGmail, SiNextdotjs, SiTypescript, SiGo, SiPython, SiFlutter,
   SiLangchain, SiPostgresql, SiN8N, SiReact, SiTailwindcss, SiPrisma,
@@ -9,15 +10,9 @@ import {
 import {
   FaJava, FaLinkedin, FaGithub, FaWhatsapp,
   FaClipboardCheck, FaPiggyBank,
-  FaUserGraduate,
-  FaLaptopCode,
-  FaBrain,
   FaLayerGroup,
   FaCogs,
   FaShieldAlt,
-  FaGraduationCap,
-  FaMobileAlt,
-  FaGamepad,
 } from "react-icons/fa";
 import Button from "./components/Button";
 import ResumeButton from "./components/ResumeButton";
@@ -33,9 +28,13 @@ import useSectionScroll from "./hooks/useSectionScroll";
 import Certifications from "./components/Certifications";
 import NavTabs from "./components/NavTabs";
 import AboutCard from "./components/AboutCard";
-import ExpandingPanels from "./components/ExpandingPanels";
+import about from "./components/About.module.css";
+import experienceArt from "./assets/about/experience.webp";
+import specialtiesArt from "./assets/about/specialties.webp";
+import educationArt from "./assets/about/education.webp";
+import FeaturedProjects from "./components/FeaturedProjects";
 import dokarImg from "./assets/Dokar/1.jpg";
-import elevateHrImg from "./assets/elevatehr.png";
+import elevateHrImg from "./assets/elevatehr-cover.webp";
 import belanjaTechImg from "./assets/belanjatech.png";
 import poPendingImg from "./assets/popending.webp";
 import kpOwlImg from "./assets/kpowl-cover.webp";
@@ -87,22 +86,27 @@ const projectsData = [
     id: 5,
     title: "PO Pending",
     subtitle: "Procurement Simulator",
+    gallery: {
+      icon: <LuGamepad2 />,
+      accent: "#6de5cf",
+      summary: "Run a purchasing desk in a pixel art office. Compare quotes and choose a supplier.",
+    },
     techStack: ["React", "TypeScript", "Phaser", "Go", "PostgreSQL"],
     description:
       "Manage purchase requests, compare supplier quotes, and build a career in a pixel art office.",
-    background:
-      "linear-gradient(135deg, #115e59 0%, #102743 55%, #312e81 100%)",
-    accentColor: "#5eead4",
-    icon: <FaGamepad className="w-full h-full text-teal-400" aria-hidden="true" />,
     image: poPendingImg,
     imageAlt: "PO Pending procurement simulator. Two colleagues compare supplier quotes in a pixel art office.",
-    imageFit: "contain",
-    imageBackdrop: "night",
   },
   {
     id: 1,
     title: "BelanjaTech",
     subtitle: "E-Commerce Platform with Blockchain Security",
+    gallery: {
+      icon: <LuShoppingBag />,
+      accent: "#86dfbf",
+      category: "Secure E-Commerce",
+      summary: "Verify shipping updates with digital signatures and a blockchain audit trail.",
+    },
     techStack: [
       "Next.js",
       "Blockchain",
@@ -111,52 +115,53 @@ const projectsData = [
     ],
     description:
       "Built a full-stack e-commerce platform and engineered its security layer to protect transaction and logistics data using ML-DSA post-quantum signatures and SHA-256 hash chains.",
-    background:
-      "linear-gradient(145deg, rgba(6, 78, 59, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%)",
-    accentColor: "#10b981",
-    icon: <FaShieldAlt className="w-full h-full text-emerald-400" aria-hidden="true" />,
     image: belanjaTechImg,
   },
   {
     id: 2,
     title: "KP-OWL PT Krakatau Posco",
     subtitle: "Learning Management System",
+    gallery: {
+      icon: <LuGraduationCap />,
+      accent: "#ffd188",
+      title: "KP-OWL",
+      category: "PT Krakatau Posco",
+      summary: "Manage employee training, course updates and events on a shared learning platform.",
+    },
     techStack: ["PHP", "Laravel", "CI/CD", "Training Team"],
     description:
       "Administered PT Krakatau Posco's OWL LMS, overseeing platform configurations and communication channels to support corporate training sessions and events.",
-    background:
-      "linear-gradient(145deg, #184c7c, #102747 55%, #0f172a)",
-    accentColor: "#fbbf51",
-    icon: <FaGraduationCap className="w-full h-full text-amber-300" aria-hidden="true" />,
     image: kpOwlImg,
     imageAlt: "OWL Learning Hub for PT Krakatau Posco. A tablet shows a training video and course progress beside a yellow hard hat.",
-    imageFit: "contain",
-    imageBackdrop: "steel",
   },
   {
     id: 3,
     title: "ElevateHR",
     subtitle: "Agentic HR People Assistant",
+    gallery: {
+      icon: <LuBrainCircuit />,
+      accent: "#bcb5ff",
+      category: "AI for HR",
+      summary: "Ask about employee records and automate everyday HR tasks with an AI assistant.",
+    },
     techStack: ["Next.js", "LangChain", "pgvector", "n8n"],
     description:
       "Engineered an AI-powered agentic People Assistant to autonomously process natural language inquiries regarding employee data and automate core HR workflows.",
-    background:
-      "linear-gradient(145deg, rgba(30, 27, 75, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%)",
-    accentColor: "#6366f1",
-    icon: <FaBrain className="w-full h-full text-indigo-400" aria-hidden="true" />,
     image: elevateHrImg,
+    imageAlt: "ElevateHR, your AI HR assistant. An employee asks how much leave she has left. The assistant replies that she has 8 days remaining.",
   },
   {
     id: 4,
     title: "Dokar Platform",
     subtitle: "HR & Employee Finance",
+    gallery: {
+      icon: <LuSmartphone />,
+      accent: "#87d8ff",
+      summary: "Manage personnel records and payroll from a single web and mobile platform.",
+    },
     techStack: ["React", "Next.js", "TypeScript", "Java", "REST APIs"],
     description:
       "Architected a comprehensive full-stack web and native mobile application for processing sensitive personnel records and payroll data.",
-    background:
-      "linear-gradient(145deg, rgba(12, 74, 110, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%)",
-    accentColor: "#0ea5e9",
-    icon: <FaMobileAlt className="w-full h-full text-sky-400" aria-hidden="true" />,
     image: dokarImg,
   },
 ];
@@ -236,7 +241,7 @@ export default function App() {
       {/* Foreground Content */}
       <div className="relative z-10 flex flex-col min-h-screen">
         {/* Header */}
-        <header className="site-header sticky top-0 z-30 bg-slate-950/95 border-b border-slate-800/80">
+        <header className="site-header sticky top-0 z-30 bg-slate-950 md:bg-slate-950/95 border-b border-slate-800/80">
           <div className="site-frame relative flex items-center gap-x-2 py-3.5 md:grid md:grid-cols-[1fr_auto_1fr] lg:gap-x-4">
             <a
               href="#home"
@@ -300,22 +305,28 @@ export default function App() {
           {/* Hero */}
           <section
             id="home"
-            className="flex flex-col-reverse items-center justify-center gap-6 py-8 md:flex-row md:gap-[min(6vw,7rem)]"
+            className="flex flex-col-reverse items-center justify-center gap-9 pt-8 pb-11 md:flex-row md:gap-[min(6vw,7rem)] md:pb-8"
           >
-            <div className="w-full min-w-0 md:w-auto">
-              <h1 className="text-4xl sm:text-5xl md:text-[4.4vw] xl:text-[min(4.75vw,5.5rem)] font-extrabold leading-[1.12] text-white tracking-tight">
-                Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-indigo-300">Riski Mardianto</span>,
-                <br className="hidden sm:inline" /> a Software Developer
+            <div className="w-full min-w-0 text-center md:w-auto md:text-left">
+              <h1 className="text-[min(10.15vw,2.375rem)] font-extrabold leading-[1.15] tracking-[-.04em] text-white md:text-[4.4vw] md:leading-none md:tracking-tight xl:text-[min(4.75vw,5.5rem)]">
+                <span className="max-md:block max-md:mb-1 max-md:text-[17px] max-md:font-medium max-md:leading-tight max-md:tracking-normal max-md:text-[#d0d9ec]">
+                  Hi, I'm
+                </span>{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-indigo-300">Riski Mardianto</span>
+                <span className="hidden md:inline">,<br />a </span>
+                <span className="max-md:block max-md:mt-1.5 max-md:text-[22px] max-md:font-semibold max-md:leading-tight max-md:tracking-[-.02em] max-md:text-[#f2f6ff]">
+                  Software Developer
+                </span>
               </h1>
-              <p className="mt-6 text-slate-300 text-lg sm:text-xl lg:text-2xl leading-relaxed max-w-2xl md:max-xl:max-w-[50vw] font-light">
-                I build intelligent, end-to-end web applications and automate complex workflows using modern AI technologies.
+              <p className="mx-auto mt-5 max-w-[300px] text-balance text-base leading-[1.52] text-[#b9c6d9] md:mx-0 md:mt-6 md:max-w-2xl md:text-wrap md:text-xl md:font-light md:text-slate-300 md:max-xl:max-w-[50vw] lg:text-2xl">
+                I turn ideas into practical software, building web applications that solve real-world problems and simplify everyday tasks.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-5 items-center">
+              <div className="mt-[30px] flex justify-center md:mt-8 md:justify-start">
                 <Button text="About Me" href="#about" />
               </div>
 
-              <div className="mt-10 flex flex-row gap-7 items-center text-slate-400">
+              <div className="mt-5 flex items-center justify-center gap-1.5 text-slate-400 max-md:[&>a]:grid max-md:[&>a]:size-11 max-md:[&>a]:place-items-center md:mt-10 md:justify-start md:gap-7">
                 {/* LinkedIn */}
                 <a
                   href="https://www.linkedin.com/in/riski-m"
@@ -324,7 +335,7 @@ export default function App() {
                   aria-label="LinkedIn profile"
                   className="hover:text-indigo-400 transition-colors duration-200"
                 >
-                  <FaLinkedin className="w-7 h-7" aria-hidden="true" />
+                  <FaLinkedin className="size-6 md:size-7" aria-hidden="true" />
                 </a>
 
                 {/* GitHub */}
@@ -335,7 +346,7 @@ export default function App() {
                   aria-label="GitHub profile"
                   className="hover:text-white transition-colors duration-200"
                 >
-                  <FaGithub className="w-7 h-7" aria-hidden="true" />
+                  <FaGithub className="size-6 md:size-7" aria-hidden="true" />
                 </a>
 
                 {/* WhatsApp */}
@@ -346,7 +357,7 @@ export default function App() {
                   aria-label="WhatsApp chat"
                   className="hover:text-emerald-400 transition-colors duration-200"
                 >
-                  <FaWhatsapp className="w-7 h-7" aria-hidden="true" />
+                  <FaWhatsapp className="size-6 md:size-7" aria-hidden="true" />
                 </a>
 
                 {/* Gmail */}
@@ -355,7 +366,7 @@ export default function App() {
                   aria-label="Send Email"
                   className="hover:text-rose-400 transition-colors duration-200"
                 >
-                  <SiGmail className="w-7 h-7" aria-hidden="true" />
+                  <SiGmail className="size-6 md:size-7" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -372,60 +383,56 @@ export default function App() {
           </section>
 
           {/* About */}
-          <section
-            id="about"
-            className="flex flex-col justify-center py-6 sm:py-8"
-          >
+          <section id="about" className={about.section}>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
               About <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-indigo-300">Me</span>
             </h2>
-            <p className="mt-4 text-slate-300 text-base sm:text-lg lg:text-xl leading-relaxed max-w-[75ch] font-light">
-              I'm a developer focused on crafting intelligent and scalable web systems. My stack centers on{" "}
-              <span className="font-semibold text-indigo-400">Next.js</span>,{" "}
-              <span className="font-semibold text-cyan-400">LangChain</span>, and PostgreSQL. My work bridges{" "}
-              <span className="font-medium text-white">Full-Stack Development, AI Engineering, and Agentic Workflows</span>.
+            <p className="text-balance sm:text-pretty text-base/relaxed sm:text-lg/relaxed lg:text-xl/relaxed 2xl:text-2xl/relaxed font-light text-slate-300">
+              I love figuring out how things work and finding ways to make them better. With a background in{" "}
+              <span className="whitespace-nowrap font-semibold text-indigo-300">Computer Engineering</span>, I enjoy{" "}
+              <span className="whitespace-nowrap font-semibold text-sky-300">building applications</span>,{" "}
+              <span className="whitespace-nowrap font-semibold text-teal-300">solving problems</span>, and continuously learning new technologies along the way.
             </p>
 
-            <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 items-stretch">
-              {/* Experience */}
+            <div className={about.grid}>
               <AboutCard
-                icon={<FaLaptopCode className="w-5 h-5" />}
-                iconColor="#6366f1"
                 title="Experience"
-                description="2+ years of professional experience building intelligent and scalable web systems."
-                badgeText="Timeline"
+                illustration={experienceArt}
+                accent="#a5b4fc"
+                action="View timeline"
+                summary="2+ years in web development"
                 onClick={() => setAboutModalType("experience")}
-              />
+              >
+                <strong>2+ years</strong> of professional experience building intelligent and scalable web systems.
+              </AboutCard>
 
-              {/* Specialties */}
               <AboutCard
-                icon={<FaBrain className="w-5 h-5" />}
-                iconColor="#a855f7"
                 title="Specialties"
-                description="AI Engineering · Full-Stack Development · Agentic Workflows · Cisco Networking · Cybersecurity · Digital Forensics"
-                badgeText="Skills"
+                illustration={specialtiesArt}
+                accent="#7dd3fc"
+                action="Explore skills"
+                summary="6 areas of expertise"
                 onClick={() => setAboutModalType("specialties")}
-              />
+              >
+                AI Engineering, Full-Stack Development, Agentic Workflows, Cisco Networking, Cybersecurity and Digital Forensics
+              </AboutCard>
 
-              {/* Education */}
               <AboutCard
-                icon={<FaUserGraduate className="w-5 h-5" />}
-                iconColor="#10b981"
                 title="Education"
-                description={
-                  <>
-                    Bachelor’s Degree in Computer Engineering
-                    <span className="block font-medium text-emerald-200">Concentration in Cybersecurity</span>
-                  </>
-                }
-                badgeText="Degree"
+                illustration={educationArt}
+                accent="#5eead4"
+                action="View degree"
+                summary="Computer Engineering"
                 onClick={() => setAboutModalType("education")}
-              />
+              >
+                Bachelor’s Degree in Computer Engineering
+                <strong className="block">Concentration in Cybersecurity</strong>
+              </AboutCard>
             </div>
 
             {/* Tech Stack */}
-            <div className="mt-7 sm:mt-9 pt-5 sm:pt-6 border-t border-slate-800/80">
-              <div className="mb-3">
+            <div className={about.tech}>
+              <div className="mb-1 md:mb-3">
                 <TypewriterText
                   phrases={[
                     "Innovation.",
@@ -453,22 +460,7 @@ export default function App() {
             </div>
           </section>
 
-          {/* Projects */}
-          <section
-            id="projects"
-            className="flex flex-col justify-center py-6 sm:py-8 md:pb-24 font-['Plus_Jakarta_Sans',sans-serif]"
-          >
-            <header className="mb-6 sm:mb-8">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-                Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-indigo-300">Projects</span>
-              </h2>
-              <p className="mt-3 text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-3xl font-light">
-                Explore my work in AI, e-commerce, business software, and simulation games.
-              </p>
-            </header>
-
-            <ExpandingPanels items={projectsData} height="clamp(320px, 100dvh - 340px, min(56vw, 780px))" expandRatio={6.4} />
-          </section>
+          <FeaturedProjects items={projectsData} />
 
           <Certifications />
 

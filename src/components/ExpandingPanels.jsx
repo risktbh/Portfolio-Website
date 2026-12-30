@@ -56,8 +56,8 @@ export default function ExpandingPanels({
             data-active={isActive}
             aria-expanded={isActive}
             aria-label={`${item.title}${item.subtitle ? `: ${item.subtitle}` : ""}`}
-            onPointerEnter={(e) => {
-              if (e.pointerType !== "touch") activate(index);
+            onPointerMove={(e) => {
+              if (!isActive && e.pointerType !== "touch") activate(index);
             }}
             onFocus={() => activate(index)}
             onClick={() => {
@@ -102,7 +102,7 @@ export default function ExpandingPanels({
               </span>
             )}
 
-            {/* Collapsed view (Desktop vertical strip & Mobile accordion header) */}
+            {/* Collapsed project strip */}
             <div className={styles.collapsedView} aria-hidden={isActive}>
               <span className={styles.collapsedNumber}>{panelNumber}</span>
               <span className={styles.collapsedTitle}>{item.title}</span>

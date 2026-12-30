@@ -1,35 +1,51 @@
-import { useRef, useState } from "react";
-import { FiCalendar, FiChevronLeft, FiChevronRight, FiExternalLink, FiMaximize2, FiX } from "react-icons/fi";
+import { useLayoutEffect, useRef, useState } from "react";
+import { FiArrowUpRight, FiCalendar, FiChevronLeft, FiChevronRight, FiExternalLink, FiMaximize2, FiX } from "react-icons/fi";
 import { certifications } from "../data/certifications";
-import BorderBeam from "./BorderBeam";
 import CredentialArt, { CredentialMark } from "./CredentialArt";
 import styles from "./Certifications.module.css";
 
-const PAGE_SIZE = 4;
-const categories = ["All", ...new Set(certifications.map(item => item.category))];
+const PAGE_SIZE = 6;
+const groups = new Map([["All", certifications]]);
+for (const entry of certifications) {
+  if (!groups.has(entry.category)) groups.set(entry.category, []);
+  groups.get(entry.category).push(entry);
+}
 
-function Detail({ entry, onExpand }) {
+function CertificateImage({ entry, preview = false }) {
   const [imageFailed, setImageFailed] = useState(false);
-  const preview = onExpand ? entry.thumbnail || entry.image : entry.image || entry.thumbnail;
-  const hasImage = preview && !imageFailed;
-  const visual = hasImage ? (
+  const src = preview ? entry.thumbnail || entry.image : entry.image || entry.thumbnail;
+  return src && !imageFailed ? (
     <img
-      src={preview}
+      src={src}
       alt={`Certificate for ${entry.title}`}
       className={styles.scan}
       onError={() => setImageFailed(true)}
     />
   ) : <CredentialArt entry={entry} />;
+}
 
+function Skills({ entry }) {
+  return (
+    <ul className={styles.skills} aria-label="Skills">
+      {entry.skills.map(skill => <li key={skill}>{skill}</li>)}
+    </ul>
+  );
+}
+
+function VerifyLink({ entry }) {
+  if (!entry.verifyUrl?.startsWith("https://")) return null;
+  return (
+    <a className={styles.verify} href={entry.verifyUrl} target="_blank" rel="noopener noreferrer"
+      aria-label={`Verify credential for ${entry.title}`}>
+      Verify <FiExternalLink aria-hidden="true" />
+    </a>
+  );
+}
+
+function Detail({ entry }) {
   return (
     <article className={styles.detail} data-category={entry.category}>
-      {onExpand ? (
-        <button type="button" className={styles.preview} onClick={onExpand}
-          aria-label={`Expand ${entry.title}`} aria-haspopup="dialog">
-          {visual}
-          <span className={styles.expand}><FiMaximize2 aria-hidden="true" /></span>
-        </button>
-      ) : <div className={styles.document}>{visual}</div>}
+      <div className={styles.document}><CertificateImage entry={entry} /></div>
       <div className={styles.copy}>
         <div className={styles.byline}>
           <p className={styles.category}>
@@ -39,7 +55,7 @@ function Detail({ entry, onExpand }) {
             <FiCalendar aria-hidden="true" /><span className="sr-only">Issued </span>{entry.issued}
           </span>}
         </div>
-        <h3 id={onExpand ? "selected-credential" : "credential-dialog-title"}>{entry.title}</h3>
+        <h3 id="credential-dialog-title">{entry.title}</h3>
         {(entry.expires || entry.credentialId) && (
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300">
             {entry.expires && <span>Expires {entry.expires}</span>}
@@ -48,15 +64,8 @@ function Detail({ entry, onExpand }) {
         )}
         <p className={styles.description}>{entry.description}</p>
         <div className={styles.bottom}>
-          <div className="flex flex-wrap gap-2">
-            {entry.skills.map(skill => <span className={styles.skill} key={skill}>{skill}</span>)}
-          </div>
-          {entry.verifyUrl?.startsWith("https://") && (
-            <a className={styles.verify} href={entry.verifyUrl} target="_blank" rel="noopener noreferrer"
-              aria-label={`Verify credential for ${entry.title}`}>
-              Verify <FiExternalLink aria-hidden="true" />
-            </a>
-          )}
+          <Skills entry={entry} />
+          <VerifyLink entry={entry} />
         </div>
       </div>
     </article>
@@ -68,7 +77,9 @@ export default function Certifications() {
   const [index, setIndex] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const dialog = useRef(null);
-  const results = category === "All" ? certifications : certifications.filter(item => item.category === category);
+  const selectedRow = useRef(null);
+  const focusSelection = useRef(false);
+  const results = groups.get(category);
   const page = Math.floor(index / PAGE_SIZE);
   const pages = Math.ceil(results.length / PAGE_SIZE);
   const start = page * PAGE_SIZE;
@@ -77,51 +88,72 @@ export default function Certifications() {
   const original = selected.pdf || selected.image || selected.thumbnail;
   const range = rows.length === 1 ? start + 1 : `${start + 1}–${start + rows.length}`;
 
-  function expand() {
-    setExpanded(true);
+  useLayoutEffect(() => {
+    if (!expanded) return;
     dialog.current.showModal();
+    dialog.current.scrollTop = 0;
+  }, [expanded]);
+
+  // Only keyboard navigation should move focus when a new page mounts.
+  useLayoutEffect(() => {
+    if (!focusSelection.current) return;
+    selectedRow.current?.focus();
+    focusSelection.current = false;
+  }, [index]);
+
+  function selectRow(position) {
+    setIndex(position);
+    if (window.matchMedia("(max-width: 767px), (max-height: 560px)").matches) setExpanded(true);
   }
 
-  function selectRow(row) {
-    setIndex(start + row);
-    if (window.matchMedia("(max-width: 767px)").matches) expand();
+  function navigateRows(event, position) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const previous = (position + results.length - 1) % results.length;
+    const next = (position + 1) % results.length;
+    const target = {
+      ArrowDown: next, ArrowRight: next, ArrowUp: previous, ArrowLeft: previous,
+      Home: 0, End: results.length - 1,
+    }[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    if (target === index) {
+      selectedRow.current?.focus();
+      return;
+    }
+    focusSelection.current = true;
+    setIndex(target);
   }
 
   return (
-    <section id="certifications" aria-labelledby="certifications-title" className={styles.section}>
+    <section id="certifications" aria-labelledby="certifications-title" className={styles.section}
+      style={{ "--page-size": PAGE_SIZE }}>
       <header className={styles.header}>
-        <h2 id="certifications-title" className="text-3xl lg:text-4xl xl:text-[42px] font-extrabold tracking-tight text-white">
-          Certifications
-        </h2>
+        <h2 id="certifications-title">Certifications</h2>
         <div className={styles.filters} role="group" aria-label="Filter certifications">
-          {categories.map(name => (
+          {Array.from(groups, ([name, entries]) => (
             <button type="button" key={name} aria-pressed={name === category}
               onClick={() => { setCategory(name); setIndex(0); }}>
-              {name}{name === "All" && <span>{certifications.length}</span>}
+              {name} <span>{entries.length}</span>
             </button>
           ))}
         </div>
       </header>
 
       <div className={styles.layout}>
-        <div className={styles.feature} aria-live="polite" aria-atomic="true">
-          <BorderBeam className="h-full" duration={9} size={150}>
-            <Detail key={selected.id} entry={selected} onExpand={expand} />
-          </BorderBeam>
-        </div>
-
         <div className={styles.browser}>
           <ul className={styles.list} aria-label="Certifications">
             {rows.map((entry, row) => (
               <li key={entry.id}>
                 <button type="button" className={styles.row} data-category={entry.category}
-                  aria-pressed={entry === selected} onClick={() => selectRow(row)}>
+                  ref={entry === selected ? selectedRow : null}
+                  aria-pressed={entry === selected} onClick={() => selectRow(start + row)}
+                  onKeyDown={event => navigateRows(event, start + row)}>
                   <span className={styles.logo}><CredentialMark entry={entry} /></span>
                   <span className="min-w-0">
                     <span className={styles.name}>{entry.listTitle || entry.title}</span>
                     <span className={styles.meta}>
                       {entry.issuer || entry.category}
-                      {entry.issued && <> · <span className="whitespace-nowrap">{entry.issued}</span></>}
+                      {entry.issued && <> · {entry.issued.match(/\b\d{4}\b/)?.[0] || entry.issued}</>}
                     </span>
                   </span>
                   <FiChevronRight aria-hidden="true" />
@@ -136,8 +168,8 @@ export default function Certifications() {
             </span>
             {pages > 1 && (
               <nav aria-label="Certification pages" className={styles.pages}>
-                <button type="button" disabled={page === 0} aria-label="Previous page"
-                  onClick={() => setIndex(start - PAGE_SIZE)}><FiChevronLeft /></button>
+                <button type="button" className={styles.arrow} aria-label="Previous page"
+                  onClick={() => setIndex(((page + pages - 1) % pages) * PAGE_SIZE)}><FiChevronLeft /></button>
                 {Array.from({ length: pages }, (_, number) => (
                   <button type="button" key={number} aria-label={`Page ${number + 1}`}
                     aria-current={page === number ? "page" : undefined}
@@ -145,10 +177,28 @@ export default function Certifications() {
                     {number + 1}
                   </button>
                 ))}
-                <button type="button" disabled={page === pages - 1} aria-label="Next page"
-                  onClick={() => setIndex(start + PAGE_SIZE)}><FiChevronRight /></button>
+                <button type="button" className={styles.arrow} aria-label="Next page"
+                  onClick={() => setIndex(((page + 1) % pages) * PAGE_SIZE)}><FiChevronRight /></button>
               </nav>
             )}
+          </div>
+        </div>
+
+        <div className={styles.feature} data-category={selected.category}>
+          <span className="sr-only" aria-live="polite">{selected.title}</span>
+          <button type="button" className={styles.preview} onClick={() => setExpanded(true)}
+            aria-label={`Expand ${selected.title}`} aria-haspopup="dialog">
+            <CertificateImage key={selected.id} entry={selected} preview />
+            <span className={styles.expand}><FiMaximize2 aria-hidden="true" /></span>
+          </button>
+          <div className={styles.bottom}>
+            <Skills entry={selected} />
+            <div className={styles.actions}>
+              <button type="button" className={styles.open} onClick={() => setExpanded(true)} aria-haspopup="dialog">
+                View details <FiArrowUpRight aria-hidden="true" />
+              </button>
+              <VerifyLink entry={selected} />
+            </div>
           </div>
         </div>
       </div>

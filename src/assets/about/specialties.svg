@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" fill="none" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="edge">
+      <stop stop-color="#498bec"/><stop offset=".47" stop-color="#76e4ff"/><stop offset=".54" stop-color="#369bea"/><stop offset="1" stop-color="#2154b3"/>
+    </linearGradient>
+    <linearGradient id="base" x2=".9" y2=".7">
+      <stop stop-color="#5dd9ff"/><stop offset=".56" stop-color="#173a86"/><stop offset="1" stop-color="#399ce3"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".2" x2=".7" y2="1">
+      <stop stop-color="#c6fbff"/><stop offset=".43" stop-color="#55c9ff"/><stop offset="1" stop-color="#2475de"/>
+    </linearGradient>
+    <path id="tile" d="M24 47 80 20Q90 15 100 20L156 47Q166 52 156 57L100 84Q90 89 80 84L24 57Q14 52 24 47Z"/>
+    <path id="rim" d="M19 52V62Q19 65 24 68L80 95Q90 100 100 95L156 68Q161 65 161 62V52Z" fill="url(#edge)" stroke="#86d9ff" stroke-width="1.3"/>
+    <g id="layer">
+      <use href="#rim"/>
+      <use href="#tile" fill="url(#base)" stroke="#9aefff" stroke-width="1.6"/>
+      <path d="M36 69 61 81" stroke="#c3f6ff" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M137 72 139 71M145 68 147 67" stroke="#9aefff" stroke-linecap="round" stroke-width="2.5"/>
+    </g>
+  </defs>
+  <use href="#layer" y="48" opacity=".77"/>
+  <use href="#layer" y="24"/>
+  <use href="#rim"/>
+  <use href="#tile" fill="url(#glass)" stroke="#c1f6ff" stroke-width="2"/>
+  <path d="M19 52Q19 49 24 47L80 20" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <g transform="matrix(1 .19 -.4 .67 90 52)" stroke="#2176c7" stroke-linecap="round" stroke-width="6.5">
+    <path id="code" d="m-19 -12 -14 12 14 12M19 -12 33 0 19 12M4 -20 -4 20" transform="translate(0 4)"/>
+    <use href="#code" transform="translate(0 -4)" stroke="white"/>
+  </g>
+</svg>

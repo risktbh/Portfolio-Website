@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" fill="none" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="case" x2=".9" y2=".5">
+      <stop stop-color="#adb5ff"/><stop offset=".45" stop-color="#7274f7"/><stop offset="1" stop-color="#3c40ad"/>
+    </linearGradient>
+    <linearGradient id="flap" x1=".2" x2=".7" y2="1">
+      <stop stop-color="#d0d4ff"/><stop offset=".4" stop-color="#9da4ff"/><stop offset="1" stop-color="#6364ed"/>
+    </linearGradient>
+    <linearGradient id="side" x2=".5" y2="1">
+      <stop stop-color="#b2baff"/><stop offset=".24" stop-color="#5d60d6"/><stop offset="1" stop-color="#222474"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".4" y2="1">
+      <stop stop-color="#fff"/><stop offset=".55" stop-color="#e5e7ff"/><stop offset="1" stop-color="#a8afff"/>
+    </linearGradient>
+  </defs>
+  <path d="M28 47 46 36Q51 33 60 35L145 50Q156 52 156 63V119Q156 126 150 130L132 141Z" fill="url(#side)" stroke="#aab4ff" stroke-width="1.5"/>
+  <path d="M30 47 50 36 145 51Q150 52 153 56L135 68Z" fill="#bec6ff"/>
+  <path d="M72 46V32Q72 22 82 24L106 28Q114 30 114 40V54" stroke="#5355c4" stroke-width="10"/>
+  <path d="M68 48V34Q68 24 78 26L102 30Q110 32 110 42V55" stroke="url(#metal)" stroke-width="7"/>
+  <path d="M24 57Q24 44 37 46L126 62Q138 64 138 76V131Q138 144 125 142L36 126Q24 124 24 112Z" fill="url(#case)" stroke="#c4c9ff" stroke-width="1.7"/>
+  <path d="M29 79 81 86 135 97V102L91 111Q82 113 72 108L29 88Z" fill="#292675" opacity=".46"/>
+  <path d="M24 57Q24 44 37 46L126 62Q138 64 138 76V92Q138 97 132 98L89 105Q81 107 73 103L30 81Q24 78 24 72Z" fill="url(#flap)" stroke="#d4daff" stroke-width="1.6"/>
+  <path d="M24 62V57Q24 44 37 46L86 55" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(70 89) skewY(10)">
+    <rect x="1" y="2" width="22" height="24" rx="5" fill="#30338f"/>
+    <rect width="22" height="23" rx="5" fill="url(#metal)" stroke="white"/>
+    <rect x="8.5" y="7" width="5" height="9" rx="2.5" fill="#5154b8"/>
+  </g>
+  <path d="M145 77V119Q145 128 141 131" stroke="#8386fc" stroke-linecap="round"/>
+</svg>
