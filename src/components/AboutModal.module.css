@@ -150,19 +150,28 @@
 .timeline ul li + li { margin-top: 8px; }
 
 /* Specialties */
-.specialties { width: 720px; background: #141429; --accent: #d1b7ff; }
-.skills { padding: var(--space) var(--space) 14px; }
-.skills h2 { margin-bottom: 26px; }
+.specialties { width: 720px; --surface: #141429; background: var(--surface); --accent: #d1b7ff; }
+.specialties .scroll { scroll-padding-top: calc(var(--space) + 70px); }
+.skills { padding: 0 var(--space) 14px; }
+.skills h2 {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  padding-block: var(--space) 26px;
+}
 .skills details { border-top: 1px solid var(--line); }
 .skills details:nth-of-type(2) { --accent: #80d8ff; }
 .skills details:nth-of-type(3) { --accent: #ffacac; }
+.skills details:nth-of-type(4) { --accent: #80bdff; }
+.skills details:nth-of-type(5) { --accent: #84e4cd; }
+.skills details:nth-of-type(6) { --accent: #ffd495; }
 .skills summary {
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: 16px;
   align-items: center;
   list-style: none;
-  min-height: 78px;
+  min-height: clamp(58px, 8svh, 78px);
   padding-block: 14px;
   font-weight: 650;
   font-size: clamp(16px, 2vw, 20px);
@@ -176,11 +185,19 @@
 .skills summary:hover, .skills details[open] .chevron { color: var(--accent); }
 .skills details[open] .chevron { transform: rotate(180deg); }
 
+.skillDescription, .skills dl { padding-inline: 46px 12px; }
+.skillDescription {
+  margin-bottom: 20px;
+  font-size: 15px;
+  color: #e1e5f2;
+  text-wrap: pretty;
+}
+
 .skills dl {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px 32px;
-  padding: 0 12px 28px 46px;
+  padding-bottom: 28px;
 }
 
 .skills dt, .degree h4 { font-size: 14px; font-weight: 650; color: var(--accent); }
@@ -223,8 +240,9 @@
 }
 
 .degree > p { color: #d7dfed; font-size: 15px; }
-.degree .gpa { display: flex; align-items: center; gap: 7px; margin-top: 8px; font-weight: 600; }
-.gpa svg { color: var(--accent); font-size: 19px; }
+.degree .concentration, .degree .gpa { display: flex; align-items: center; gap: 7px; margin-top: 8px; font-weight: 600; }
+.degree .concentration { color: var(--accent); }
+.concentration svg, .gpa svg { flex-shrink: 0; color: var(--accent); font-size: 19px; }
 .thesis, .courses { border-top: 1px solid var(--line); margin-top: 22px; }
 .thesis { padding-top: 20px; }
 .thesis a {
@@ -250,9 +268,10 @@
 @media (max-width: 560px) {
   .close { top: 10px; right: 10px; }
   .scroll { max-height: calc(100dvh - 30px); }
-  .skills summary { min-height: 70px; gap: 12px; }
+  .skills summary { min-height: clamp(56px, 8svh, 70px); gap: 12px; }
   .logo { font-size: 24px; }
-  .skills dl { grid-template-columns: 1fr; padding: 0 0 22px; gap: 13px; }
+  .skillDescription, .skills dl { padding-inline: 0; }
+  .skills dl { grid-template-columns: 1fr; padding-bottom: 22px; gap: 13px; }
   .timeline ul { font-size: 14px; }
 }
 

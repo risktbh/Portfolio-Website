@@ -8,11 +8,15 @@ const defaultResponses = {
   projects:
     "Riski’s featured projects include\n• PO Pending — a procurement simulator where players compare supplier quotes and manage purchase requests.\n• BelanjaTech — secure e-commerce with ML-DSA signatures and a blockchain audit trail.\n• KP-OWL (PT. Krakatau Posco) — an enterprise learning management system.\n• ElevateHR — an AI assistant for HR teams.\n• Dokar Platform — HR and employee finance software.\nSee Featured Projects for previews.",
   skills:
-    "Riski's core expertise bridges AI Engineering and Full-Stack Development:\n• Languages & Frameworks: Next.js, React, TypeScript, Golang, Python, Java\n• AI & Agents: LangChain, pgvector, RAG, IBM Granite NLP\n• Backend & Database: PostgreSQL, Prisma ORM, REST APIs\n• Automation & Security: n8n, Docker, Cisco CCNA, CCEP Cybersecurity",
+    "Riski's technical specialties include\n• Full-Stack Development — Next.js, React, TypeScript, Go, Python, Java, PostgreSQL, Prisma ORM and REST APIs\n• AI Engineering & Agentic Workflows — LangChain, pgvector, RAG and IBM Granite NLP\n• Automation & Infrastructure — n8n, Linux and Docker\n• Cisco Networking — routing, switching and wireless networks\n• Cybersecurity — malware and DDoS analysis, attack simulations, Wireshark and Nmap\n• Digital Forensics — hardware and software methods for data recovery, digital evidence and timeline analysis",
+  cybersecurity:
+    "Riski has analyzed malware behavior and DDoS traffic and simulated attacks to test security controls. He uses Wireshark for packet analysis and Nmap for network mapping. He also used digital signatures to verify shipping updates on BelanjaTech.",
+  forensics:
+    "Riski uses hardware and software techniques to recover lost data from storage devices. His digital forensics work includes preserving file metadata and comparing timestamps with system logs to reconstruct events.",
   contact:
     "You can reach Riski directly through:\n• Email: mardiantoriski5@gmail.com\n• LinkedIn: linkedin.com/in/riski-m\n• WhatsApp: +62 815-7577-4233\nHe is currently open to full-time, contract, or remote opportunities!",
   education:
-    "Riski graduated with a Bachelor's Degree in Computer Engineering from Universitas Amikom Yogyakarta with a 3.74/4.00 GPA. His thesis implemented Post-Quantum ML-DSA signatures and Blockchain audit trails.",
+    "Riski earned a bachelor's degree in Computer Engineering with a concentration in Cybersecurity at Universitas Amikom Yogyakarta. He graduated with a GPA of 3.74/4.00. His thesis explored the use of ML-DSA signatures and a blockchain audit trail to verify shipping updates.",
   experience:
     "Riski's professional background includes:\n• Learning Management System Intern at PT. Krakatau Posco (Corporate LMS development & analytics dashboards)\n• Full-Stack Developer at PT Muti Jaya Sejahtera (HR & finance systems)",
   cv:
@@ -30,11 +34,19 @@ const getAIResponse = (query) => {
   if (q.includes('skill') || q.includes('stack') || q.includes('teknologi') || q.includes('bahasa') || q.includes('langchain') || q.includes('next') || q.includes('python')) {
     return defaultResponses.skills;
   }
+  if (/education|pendidikan|kuliah|kampus|amikom|skripsi|thesis|gpa|jurusan|konsentrasi|concentration|degree|\bmajor\b/.test(q)) {
+    return defaultResponses.education;
+  }
+  const security = /cyber\s*security|keamanan siber|malware|ddos|wireshark|nmap|security testing|pengujian keamanan/.test(q);
+  const forensics = /forensi[ck]|data recovery|recovery data|pemulihan data/.test(q);
+  if (security && forensics) return defaultResponses.skills;
+  if (security) return defaultResponses.cybersecurity;
+  if (forensics) return defaultResponses.forensics;
+  if (/specialt|specialit|spesialisasi|keahlian|cisco|ccna|networking|jaringan/.test(q)) {
+    return defaultResponses.skills;
+  }
   if (q.includes('contact') || q.includes('hubungi') || q.includes('email') || q.includes('wa') || q.includes('whatsapp') || q.includes('hire') || q.includes('kerja')) {
     return defaultResponses.contact;
-  }
-  if (q.includes('education') || q.includes('kuliah') || q.includes('kampus') || q.includes('amikom') || q.includes('skripsi') || q.includes('thesis') || q.includes('gpa')) {
-    return defaultResponses.education;
   }
   if (q.includes('experience') || q.includes('pengalaman') || q.includes('karir') || q.includes('kerja') || q.includes('magang') || q.includes('intern')) {
     return defaultResponses.experience;

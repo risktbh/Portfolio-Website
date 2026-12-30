@@ -402,7 +402,7 @@ export default function App() {
                 icon={<FaBrain className="w-5 h-5" />}
                 iconColor="#a855f7"
                 title="Specialties"
-                description="AI Engineering · Full-Stack Development · Agentic Workflows"
+                description="AI Engineering · Full-Stack Development · Agentic Workflows · Cisco Networking · Cybersecurity · Digital Forensics"
                 badgeText="Skills"
                 onClick={() => setAboutModalType("specialties")}
               />
@@ -412,7 +412,12 @@ export default function App() {
                 icon={<FaUserGraduate className="w-5 h-5" />}
                 iconColor="#10b981"
                 title="Education"
-                description="Bachelor's Degree in Computer Engineering"
+                description={
+                  <>
+                    Bachelor’s Degree in Computer Engineering
+                    <span className="block font-medium text-emerald-200">Concentration in Cybersecurity</span>
+                  </>
+                }
                 badgeText="Degree"
                 onClick={() => setAboutModalType("education")}
               />

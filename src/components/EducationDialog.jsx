@@ -1,4 +1,4 @@
-import { FiArrowUpRight, FiAward } from "react-icons/fi";
+import { FiArrowUpRight, FiAward, FiShield } from "react-icons/fi";
 import wisudaImage from "../assets/wisuda.jpg";
 import AboutModal from "./AboutModal";
 import styles from "./AboutModal.module.css";
@@ -16,6 +16,7 @@ export default function EducationDialog({ onClose }) {
           <h2 id="education-title">Education</h2>
           <h3>Bachelor’s Degree in Computer Engineering</h3>
           <p>University of Amikom Yogyakarta</p>
+          <p className={styles.concentration}><FiShield aria-hidden="true" />Concentration in Cybersecurity</p>
           <p className={styles.gpa}><FiAward aria-hidden="true" />GPA 3.74 / 4.00</p>
           <section className={styles.thesis}>
             <h4>Undergraduate thesis</h4>
