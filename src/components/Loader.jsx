@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
-const Loader = ({ progress, onComplete }) => {
+const Loader = ({ progress, failure, onComplete }) => {
   const [slow, setSlow] = useState(false);
-  const leaving = progress === 100;
+  const leaving = !failure && progress === 100;
 
   useEffect(() => {
     const timer = setTimeout(() => setSlow(true), 12000);
@@ -14,16 +14,16 @@ const Loader = ({ progress, onComplete }) => {
     <StyledWrapper
       aria-label="Loading portfolio"
       role="status"
-      data-phase={leaving ? 'leaving' : 'loading'}
+      data-phase={failure ? 'failed' : leaving ? 'leaving' : 'loading'}
       onAnimationEnd={(event) => {
         if (leaving && event.target === event.currentTarget) onComplete();
       }}
     >
       <div className="load-progress">
-        <span>Loading portfolio · {progress}%</span>
+        <span>{failure ? `Couldn’t load ${failure}.` : `Loading portfolio · ${progress}%`}</span>
         <progress aria-label="Assets loaded" value={progress} max={100} />
-        {slow && !leaving && (
-          <button type="button" onClick={onComplete}>Continue while loading</button>
+        {(failure || slow) && !leaving && (
+          <button type="button" onClick={() => window.location.reload()}>Retry loading</button>
         )}
       </div>
       <div className="loader-container">
@@ -84,6 +84,7 @@ const StyledWrapper = styled.div`
   inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   z-index: 9999;
   background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
   display: flex;
@@ -103,7 +104,7 @@ const StyledWrapper = styled.div`
   .load-progress {
     position: absolute;
     z-index: 12;
-    width: min(220px, 70vw);
+    width: min(260px, 80vw);
     bottom: max(6vh, 24px);
     text-align: center;
     font-size: 13px;
@@ -129,7 +130,8 @@ const StyledWrapper = styled.div`
   progress::-moz-progress-bar { background: linear-gradient(90deg, #818cf8, #7dd3fc); }
 
   button {
-    margin-top: 12px;
+    min-height: 44px;
+    padding: 0 12px;
     color: #7dd3fc;
     text-decoration: underline;
   }
@@ -139,6 +141,14 @@ const StyledWrapper = styled.div`
     width: 100%;
     height: 100%;
     overflow: hidden;
+  }
+
+  @media (max-height: 570px) {
+    .loader-container {
+      height: max(0px, 100% - 120px);
+      margin-bottom: 120px;
+    }
+    .astronaut { scale: .6; }
   }
 
   @keyframes snow {

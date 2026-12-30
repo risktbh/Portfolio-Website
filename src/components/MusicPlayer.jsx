@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { FaVolumeMute, FaVolumeUp } from "react-icons/fa";
 
-export default function MusicPlayer({ ready, musicSrc }) {
-  const audioRef = useRef(null);
+export default function MusicPlayer({ ready, audioRef }) {
   const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
-    if (!ready || !musicSrc) return;
+    if (!ready) return;
     const audio = audioRef.current;
     const controller = new AbortController();
     const { signal } = controller;
@@ -27,7 +26,7 @@ export default function MusicPlayer({ ready, musicSrc }) {
       window.addEventListener("keydown", retry, { signal });
     });
     return () => controller.abort();
-  }, [ready, musicSrc]);
+  }, [ready, audioRef]);
 
   const togglePlay = () => {
     const audio = audioRef.current;
@@ -41,14 +40,13 @@ export default function MusicPlayer({ ready, musicSrc }) {
     <>
       <audio
         ref={audioRef}
-        src={musicSrc}
         preload="auto"
         loop
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         onError={() => setIsPlaying(false)}
       />
-      {ready && musicSrc && (
+      {ready && (
         <button
           type="button"
           data-music-toggle

@@ -24,6 +24,7 @@ import Loader from "./components/Loader";
 import InfiniteMarquee from "./components/InfiniteMarquee";
 import TypewriterText from "./components/TypewriterText";
 import usePortfolioAssets from "./hooks/usePortfolioAssets";
+import { portfolioModules } from "./portfolioModules";
 import useSectionScroll from "./hooks/useSectionScroll";
 import Certifications from "./components/Certifications";
 import NavTabs from "./components/NavTabs";
@@ -40,9 +41,9 @@ import poPendingImg from "./assets/popending.webp";
 import kpOwlImg from "./assets/kpowl-cover.webp";
 
 const aboutDialogs = {
-  experience: lazy(() => import("./components/ExperienceDialog")),
-  specialties: lazy(() => import("./components/SpecialtiesDialog")),
-  education: lazy(() => import("./components/EducationDialog")),
+  experience: lazy(portfolioModules.experience),
+  specialties: lazy(portfolioModules.specialties),
+  education: lazy(portfolioModules.education),
 };
 
 const navItems = [
@@ -189,7 +190,7 @@ function TechStack() {
 }
 
 export default function App() {
-  const { progress, musicSrc } = usePortfolioAssets();
+  const { progress, failure, audioRef } = usePortfolioAssets();
   const [ready, setReady] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButtonRef = useRef(null);
@@ -232,7 +233,7 @@ export default function App() {
 
   return (
     <>
-      {!ready && <Loader progress={progress} onComplete={() => setReady(true)} />}
+      {!ready && <Loader progress={progress} failure={failure} onComplete={() => setReady(true)} />}
 
       <div inert={!ready} className="relative min-h-screen text-slate-100 selection:bg-indigo-500 selection:text-white">
         {/* Background Starry Night */}
@@ -295,7 +296,7 @@ export default function App() {
               </div>
             </div>
             <div className="size-9 shrink-0 md:col-start-3 md:row-start-1 md:justify-self-end">
-              <MusicPlayer ready={ready} musicSrc={musicSrc} />
+              <MusicPlayer ready={ready} audioRef={audioRef} />
             </div>
           </div>
         </header>

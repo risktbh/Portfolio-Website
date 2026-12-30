@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { portfolioModules } from "../portfolioModules";
 import styles from "./GooeyNav.module.css";
 
 export default function GooeyNav({ items, activeIndex, onChange }) {
@@ -30,10 +31,10 @@ export default function GooeyNav({ items, activeIndex, onChange }) {
         return;
       }
 
-      // Keep the CSS indicator until the animation is ready, including on slow connections.
-      const { createGooeyNav } = await import("./gooeyNavMotion");
-      if (disposed || !media.matches || engineRef.current) return;
-      engineRef.current = createGooeyNav(canvas, list, indexRef.current);
+      // The portfolio loader reports bundle failures and offers a reload.
+      const motion = await portfolioModules.navigation().catch(() => null);
+      if (!motion || disposed || !media.matches || engineRef.current) return;
+      engineRef.current = motion.createGooeyNav(canvas, list, indexRef.current);
       canvas.hidden = !engineRef.current;
     }
 

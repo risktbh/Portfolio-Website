@@ -12,7 +12,7 @@ This portfolio presents software projects, professional experience, education, a
 
 ## Key Features
 
-- **Asset loading** tracks image decoding, web fonts, the music download and interactive modules. A failed asset does not block the page. After 12 seconds, visitors can choose to enter while remaining requests finish.
+- **Asset loading** keeps the page inactive until images have decoded, the local fonts and styles are ready, certificates and music have downloaded, the audio metadata is readable, and interactive modules have loaded. A failed request stops the loader. Visitors can reload the page after a failure or after 12 seconds on a slow connection.
 - **Featured Projects** pairs a large poster with a project summary and technology list. Choose a thumbnail, swipe the poster or use the desktop arrow buttons. With the gallery focused, use the left and right arrow keys to switch projects. Select the poster to open the full details.
 - **About Me** opens three independent dialogs. Experience shows a career timeline, Specialties groups skills by topic, and Education pairs a graduation photo with degree details, coursework and a thesis link.
 - **Background music** starts when the loader closes if the browser permits playback. Otherwise, the player retries on the first click, tap or keypress. Use the speaker button in the header to play or pause.
@@ -68,7 +68,7 @@ Optional fields include `issuer`, `issued`, `expires`, `credentialId` and an HTT
 
 Import the original certificate as `image` and optionally add a smaller `thumbnail` or a separate `courseDetails` image to the same entry. The loader prepares each image once. The dialog lets visitors open the original file. An entry without an image uses an illustrated emblem.
 
-For PDF certificates, import the original as `pdf` and a rendered first page as `image`. Set `orientation: "portrait"` for a vertical page. The gallery preloads the preview and opens the original PDF on request. To generate the preview with Poppler, run `pdftoppm -f 1 -l 1 -singlefile -scale-to 1440 -png input.pdf preview` in the asset folder.
+For PDF certificates, import the original as `pdf` and a rendered first page as `image`. Set `orientation: "portrait"` for a vertical page. The loader downloads both files and checks the PDF header. The gallery opens the original PDF on request. To generate the preview with Poppler, run `pdftoppm -f 1 -l 1 -singlefile -scale-to 1440 -png input.pdf preview` in the asset folder.
 
 ## Project Structure
 
@@ -161,6 +161,10 @@ npm run build
 ```
 
 This compiles optimized assets, minifies JavaScript and CSS bundles, and outputs them to the `dist/` directory.
+
+### Check the loader
+
+Run `npm run test:loader` with Google Chrome installed. The tests build the site, compare network activity at loader completion with the files in `dist/`, and simulate delayed and failed requests. The checks cover files served by the portfolio. External destinations such as the CV, issuer verification pages and live chat requests are opened only on user interaction.
 
 ### Preview Production Build
 

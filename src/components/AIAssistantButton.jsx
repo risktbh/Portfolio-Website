@@ -1,7 +1,8 @@
 import { lazy, Suspense, useState } from 'react';
 import styled from 'styled-components';
+import { portfolioModules } from '../portfolioModules';
 
-const AIChatBox = lazy(() => import('./AIChatBox'));
+const AIChatBox = lazy(portfolioModules.chat);
 
 const AIAssistantButton = ({ onClick, className }) => {
   // Mount on first use and retain the conversation when the chat is closed.
